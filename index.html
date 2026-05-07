@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ぽむちゃん 英語頑張れ！</title>
+<style>
+:root {
+  --yellow: #FFD93D;
+  --yellow-dark: #E5B82A;
+  --yellow-light: #FFF5CC;
+  --brown: #8B5A2B;
+  --brown-light: #C4956A;
+  --cream: #FFF9E6;
+  --pink: #FFB7C5;
+  --pink-dark: #FF8FAD;
+  --orange: #FF9A3C;
+  --text: #4A3728;
+  --correct: #4CAF50;
+  --wrong: #F44336;
+  --white: #FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;max-width:480px;margin:0 auto;overflow-x:hidden;padding-bottom:90px;}
+.screen{display:none;padding:16px;}
+.screen.active{display:block;}
+
+/* HOME */
+.home-header{text-align:center;padding:20px 0 10px;}
+.home-title{font-size:22px;font-weight:900;color:var(--brown);line-height:1.3;text-shadow:1px 1px 0 var(--yellow);}
+.home-subtitle{font-size:12px;color:var(--brown-light);margin-top:4px;}
+.purin-wrap{display:flex;justify-content:center;margin:10px 0;}
+.stats-bar{display:flex;gap:8px;margin:10px 0;}
+.stat-card{flex:1;background:var(--white);border-radius:16px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(139,90,43,.12);border:2px solid var(--yellow);}
+.stat-num{font-size:24px;font-weight:900;color:var(--brown);}
+.stat-label{font-size:10px;color:var(--brown-light);}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.mode-btn{background:var(--white);border:3px solid var(--yellow);border-radius:20px;padding:16px 10px;text-align:center;cursor:pointer;transition:.2s;box-shadow:0 3px 10px rgba(139,90,43,.12);}
+.mode-btn:active{transform:scale(.96);}
+.mode-btn .mode-icon{font-size:32px;}
+.mode-btn .mode-name{font-size:14px;font-weight:700;color:var(--brown);margin-top:6px;}
+.mode-btn .mode-sub{font-size:10px;color:var(--brown-light);margin-top:2px;}
+.mode-btn.vocab{border-color:#FFD93D;background:linear-gradient(135deg,#fffbe6,#fff9e6);}
+.mode-btn.convo{border-color:#FFB7C5;background:linear-gradient(135deg,#fff0f5,#fff9e6);}
+.mode-btn.review{border-color:#A8D8A8;background:linear-gradient(135deg,#f0fff0,#fff9e6);}
+.mode-btn.scores{border-color:#B0C4DE;background:linear-gradient(135deg,#f0f4ff,#fff9e6);}
+
+/* QUIZ */
+.quiz-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.back-btn{background:var(--yellow);border:none;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.quiz-title{font-size:15px;font-weight:700;color:var(--brown);}
+.progress-bar{height:10px;background:#f0e0c0;border-radius:10px;overflow:hidden;margin-bottom:6px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--yellow),var(--orange));border-radius:10px;transition:.4s;}
+.progress-text{font-size:11px;color:var(--brown-light);text-align:right;margin-bottom:14px;}
+.question-card{background:var(--white);border-radius:22px;padding:20px;box-shadow:0 4px 15px rgba(139,90,43,.12);margin-bottom:14px;border:2px solid var(--yellow-light);}
+.question-badge{display:inline-block;background:var(--yellow);color:var(--brown);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;}
+.question-word{font-size:28px;font-weight:900;color:var(--brown);text-align:center;letter-spacing:2px;}
+.question-reading{font-size:12px;color:var(--brown-light);text-align:center;margin-top:4px;}
+.question-situation{font-size:12px;color:var(--brown-light);margin-bottom:8px;padding:6px 10px;background:var(--cream);border-radius:10px;}
+.question-text{font-size:16px;color:var(--text);line-height:1.6;}
+.question-blank{color:var(--brown);font-weight:700;}
+.options{display:grid;gap:10px;}
+.option-btn{background:var(--white);border:2px solid #e8d5b0;border-radius:16px;padding:14px 16px;font-size:15px;color:var(--text);cursor:pointer;text-align:left;transition:.2s;display:flex;align-items:center;gap:10px;}
+.option-btn:active{transform:scale(.98);}
+.option-btn .opt-letter{width:28px;height:28px;border-radius:50%;background:var(--yellow-light);color:var(--brown);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.option-btn.correct{border-color:var(--correct);background:#f0fff0;}
+.option-btn.correct .opt-letter{background:var(--correct);color:white;}
+.option-btn.wrong{border-color:var(--wrong);background:#fff5f5;}
+.option-btn.wrong .opt-letter{background:var(--wrong);color:white;}
+.option-btn.disabled{cursor:not-allowed;}
+.feedback-box{background:var(--white);border-radius:18px;padding:16px;margin-top:12px;border:2px solid var(--yellow);display:none;}
+.feedback-box.show{display:block;}
+.feedback-result{font-size:18px;font-weight:700;text-align:center;margin-bottom:8px;}
+.feedback-result.ok{color:var(--correct);}
+.feedback-result.ng{color:var(--wrong);}
+.feedback-example{font-size:13px;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.feedback-exp{font-size:12px;color:var(--brown-light);line-height:1.5;}
+.next-btn{width:100%;background:linear-gradient(135deg,var(--yellow),var(--orange));border:none;border-radius:16px;padding:14px;font-size:16px;font-weight:700;color:var(--brown);cursor:pointer;margin-top:10px;}
+.next-btn:active{transform:scale(.98);}
+
+/* RESULT */
+.result-card{background:var(--white);border-radius:24px;padding:24px;text-align:center;box-shadow:0 4px 20px rgba(139,90,43,.15);border:3px solid var(--yellow);margin-bottom:16px;}
+.result-score{font-size:64px;font-weight:900;color:var(--brown);}
+.result-score span{font-size:24px;}
+.result-msg{font-size:18px;font-weight:700;color:var(--brown);margin:8px 0;}
+.result-sub{font-size:13px;color:var(--brown-light);}
+.result-actions{display:grid;gap:10px;margin-top:16px;}
+.result-btn{border:none;border-radius:16px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;}
+.result-btn.primary{background:linear-gradient(135deg,var(--yellow),var(--orange));color:var(--brown);}
+.result-btn.secondary{background:var(--white);color:var(--brown);border:2px solid var(--yellow);}
+.result-btn.review-btn{background:linear-gradient(135deg,#A8D8A8,#6DB86D);color:white;}
+.wrong-list{margin-top:16px;}
+.wrong-title{font-size:14px;font-weight:700;color:var(--brown);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.wrong-item{background:var(--white);border-radius:14px;padding:12px;margin-bottom:8px;border-left:4px solid var(--wrong);box-shadow:0 2px 6px rgba(139,90,43,.08);}
+.wrong-word{font-size:16px;font-weight:700;color:var(--brown);}
+.wrong-correct{font-size:13px;color:var(--correct);margin-top:2px;}
+.wrong-example{font-size:12px;color:var(--brown-light);margin-top:4px;line-height:1.5;}
+
+/* SCORES */
+.scores-header{text-align:center;padding:16px 0;}
+.scores-title{font-size:18px;font-weight:700;color:var(--brown);}
+.score-history{margin-top:10px;}
+.score-entry{background:var(--white);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(139,90,43,.1);border:2px solid var(--yellow-light);}
+.score-type{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.score-info{flex:1;}
+.score-name{font-size:14px;font-weight:700;color:var(--brown);}
+.score-date{font-size:11px;color:var(--brown-light);}
+.score-pct{font-size:22px;font-weight:900;color:var(--brown);}
+.no-scores{text-align:center;padding:40px 20px;color:var(--brown-light);}
+
+/* MUSIC BUTTON */
+.music-fab{position:fixed;bottom:20px;right:16px;width:58px;height:58px;background:linear-gradient(135deg,var(--pink),var(--pink-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 15px rgba(255,143,173,.4);cursor:pointer;border:3px solid white;text-decoration:none;z-index:100;transition:.2s;}
+.music-fab:active{transform:scale(.92);}
+.music-label{position:fixed;bottom:82px;right:12px;background:var(--brown);color:white;font-size:10px;padding:3px 8px;border-radius:10px;white-space:nowrap;z-index:100;}
+
+/* LEVEL BADGE */
+.level-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px;}
+.lv2{background:#dff0d8;color:#3c763d;}
+.lv25{background:#fcf8e3;color:#8a6d3b;}
+.lv1{background:#f2dede;color:#a94442;}
+
+/* Decorative dots */
+.dots-top{position:fixed;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--yellow) 0,var(--yellow) 20px,var(--orange) 20px,var(--orange) 40px);max-width:480px;margin:0 auto;z-index:50;}
+</style>
+</head>
+<body>
+<div class="dots-top"></div>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div class="home-header">
+    <div class="home-title">🍮 ぽむちゃん 英語頑張れ！</div>
+    <div class="home-subtitle">オーストラリア留学まであと6ヶ月！一緒に頑張ろう🌟</div>
+  </div>
+  <div class="purin-wrap">
+    <svg viewBox="0 0 220 260" width="160" height="190" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="68" cy="88" rx="20" ry="16" fill="#FFD93D"/>
+      <ellipse cx="152" cy="88" rx="20" ry="16" fill="#FFD93D"/>
+      <circle cx="110" cy="112" r="68" fill="#FFD93D"/>
+      <ellipse cx="110" cy="50" rx="54" ry="14" fill="#8B5A2B"/>
+      <ellipse cx="110" cy="38" rx="36" ry="20" fill="#8B5A2B"/>
+      <rect x="93" y="45" width="34" height="10" rx="5" fill="#FF9A3C"/>
+      <circle cx="90" cy="108" r="11" fill="#4A3728"/>
+      <circle cx="130" cy="108" r="11" fill="#4A3728"/>
+      <circle cx="93" cy="105" r="4" fill="white"/>
+      <circle cx="133" cy="105" r="4" fill="white"/>
+      <circle cx="95" cy="103" r="1.5" fill="white"/>
+      <circle cx="135" cy="103" r="1.5" fill="white"/>
+      <ellipse cx="110" cy="122" rx="7" ry="5" fill="#FF9A9A"/>
+      <path d="M95 133 Q110 146 125 133" stroke="#8B5A2B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="74" cy="126" rx="14" ry="10" fill="#FFB7C5" opacity="0.65"/>
+      <ellipse cx="146" cy="126" rx="14" ry="10" fill="#FFB7C5" opacity="0.65"/>
+      <ellipse cx="110" cy="218" rx="65" ry="50" fill="#FFD93D"/>
+      <ellipse cx="85" cy="235" rx="16" ry="13" fill="#E5B82A" opacity="0.55"/>
+      <ellipse cx="135" cy="245" rx="13" ry="11" fill="#E5B82A" opacity="0.55"/>
+      <ellipse cx="82" cy="260" rx="26" ry="10" fill="#FFD93D"/>
+      <ellipse cx="138" cy="260" rx="26" ry="10" fill="#FFD93D"/>
+    </svg>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-num" id="stat-vocab">0</div>
+      <div class="stat-label">単語クリア</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-convo">0</div>
+      <div class="stat-label">会話クリア</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-total">0%</div>
+      <div class="stat-label">達成率</div>
+    </div>
+  </div>
+  <div class="mode-grid">
+    <div class="mode-btn vocab" onclick="startMode('vocab')">
+      <div class="mode-icon">📖</div>
+      <div class="mode-name">単語テスト</div>
+      <div class="mode-sub">500問チャレンジ</div>
+    </div>
+    <div class="mode-btn convo" onclick="startMode('convo')">
+      <div class="mode-icon">💬</div>
+      <div class="mode-name">会話練習</div>
+      <div class="mode-sub">500問チャレンジ</div>
+    </div>
+    <div class="mode-btn review" onclick="startReview()">
+      <div class="mode-icon">🔄</div>
+      <div class="mode-name">復習モード</div>
+      <div class="mode-sub">間違えた問題</div>
+    </div>
+    <div class="mode-btn scores" onclick="showScores()">
+      <div class="mode-icon">🏆</div>
+      <div class="mode-name">成績確認</div>
+      <div class="mode-sub">記録を見る</div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:11px;color:var(--brown-light);margin-top:8px;">
+    🇦🇺 英検2級〜1級レベル対応 | 1000問制覇を目指そう！
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div class="quiz-title" id="quiz-mode-title">単語テスト</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="progress-text" id="progress-text"></div>
+  <div class="question-card">
+    <div id="question-badge" class="question-badge">単語</div>
+    <div id="question-word" class="question-word"></div>
+    <div id="question-reading" class="question-reading"></div>
+    <div id="question-situation" class="question-situation" style="display:none"></div>
+    <div id="question-text" class="question-text" style="display:none"></div>
+  </div>
+  <div class="options" id="options"></div>
+  <div class="feedback-box" id="feedback-box">
+    <div class="feedback-result" id="feedback-result"></div>
+    <div class="feedback-example" id="feedback-example"></div>
+    <div class="feedback-exp" id="feedback-exp"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">次の問題へ →</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="screen-result" class="screen">
+  <div class="result-card">
+    <div style="font-size:50px;text-align:center;">
+      <span id="result-emoji">🎉</span>
+    </div>
+    <div class="result-score" id="result-score"></div>
+    <div class="result-msg" id="result-msg"></div>
+    <div class="result-sub" id="result-sub"></div>
+  </div>
+  <div class="result-actions">
+    <button class="result-btn primary" onclick="retryQuiz()">🔁 もう一度チャレンジ</button>
+    <button class="result-btn review-btn" id="review-wrong-btn" onclick="reviewWrong()" style="display:none">🔄 間違えた問題を復習</button>
+    <button class="result-btn secondary" onclick="goHome()">🏠 ホームに戻る</button>
+  </div>
+  <div class="wrong-list" id="wrong-list"></div>
+</div>
+
+<!-- SCORES -->
+<div id="screen-scores" class="screen">
+  <div class="scores-header">
+    <div style="font-size:40px">🏆</div>
+    <div class="scores-title">成績記録</div>
+  </div>
+  <div class="score-history" id="score-history"></div>
+  <button class="result-btn secondary" style="width:100%;margin-top:8px;" onclick="goHome()">← ホームに戻る</button>
+</div>
+
+<!-- MUSIC FAB -->
+<a href="https://www.youtube.com/watch?v=gY5TgD-yRPI&list=RDgY5TgD-yRPI&start_radio=1" target="_blank" class="music-fab" title="ポムポムビート">🎵</a>
+<div class="music-label">ポムポムビート♪</div>
+
+<script>
+// ===== VOCABULARY QUESTIONS (英検2級〜1級) =====
+const vocabQ = [
+  // 英検2級レベル
+  {w:"abandon",m:"捨てる・断念する",o:["続ける","捨てる・断念する","始める","計画する"],c:1,e:"Don't abandon your dream of studying in Australia!",lv:"lv2"},
+  {w:"abundant",m:"豊富な",o:["希少な","豊富な","普通の","乏しい"],c:1,e:"Australia has abundant sunshine and natural beauty.",lv:"lv2"},
+  {w:"accomplish",m:"成し遂げる",o:["諦める","失敗する","成し遂げる","始める"],c:2,e:"You will accomplish great things in Australia!",lv:"lv2"},
+  {w:"accurate",m:"正確な",o:["不正確な","曖昧な","正確な","大まかな"],c:2,e:"Please give an accurate description of your address.",lv:"lv2"},
+  {w:"acquire",m:"習得する・取得する",o:["失う","与える","忘れる","習得する"],c:3,e:"Living abroad helps you acquire language skills naturally.",lv:"lv2"},
+  {w:"adequate",m:"十分な・適切な",o:["不十分な","十分な・適切な","過剰な","欠けている"],c:1,e:"Make sure you have adequate travel insurance.",lv:"lv2"},
+  {w:"admire",m:"感心する・称賛する",o:["批判する","感心する・称賛する","無視する","軽蔑する"],c:1,e:"I admire your courage to study abroad.",lv:"lv2"},
+  {w:"afford",m:"〜する余裕がある",o:["〜できない","〜する余裕がある","〜を必要とする","〜を失う"],c:1,e:"Can you afford to rent an apartment near the university?",lv:"lv2"},
+  {w:"aim",m:"目標・狙う",o:["諦める","目標・狙う","失敗する","忘れる"],c:1,e:"Aim to speak English every day in Australia.",lv:"lv2"},
+  {w:"appreciate",m:"感謝する・真価を認める",o:["批判する","感謝する・真価を認める","無視する","拒否する"],c:1,e:"I really appreciate your help with my English.",lv:"lv2"},
+  {w:"appropriate",m:"適切な",o:["不適切な","適切な","難しい","簡単な"],c:1,e:"Wear appropriate clothing for the Australian weather.",lv:"lv2"},
+  {w:"attempt",m:"試みる・挑戦する",o:["諦める","成功する","試みる・挑戦する","失敗する"],c:2,e:"Attempt to have at least one English conversation per day.",lv:"lv2"},
+  {w:"attract",m:"引き付ける",o:["引き付ける","引き離す","嫌わせる","失う"],c:0,e:"Australia attracts students from all over the world.",lv:"lv2"},
+  {w:"available",m:"利用可能な・空いている",o:["利用不可の","満員の","利用可能な・空いている","閉まっている"],c:2,e:"Is there a tutor available on weekends?",lv:"lv2"},
+  {w:"aware",m:"気づいている・意識している",o:["知らない","気づいている・意識している","眠っている","忘れている"],c:1,e:"Be aware of Australian customs and culture.",lv:"lv2"},
+  {w:"benefit",m:"利益・恩恵",o:["損失","欠点","害","利益・恩恵"],c:3,e:"The benefit of studying abroad is immeasurable.",lv:"lv2"},
+  {w:"capable",m:"有能な・〜できる",o:["無能な","有能な・〜できる","弱い","おそい"],c:1,e:"You are capable of becoming fluent in English.",lv:"lv2"},
+  {w:"challenge",m:"挑戦・難題",o:["挑戦・難題","休息","成功","失敗"],c:0,e:"Speaking English every day is a great challenge.",lv:"lv2"},
+  {w:"comfortable",m:"快適な",o:["不快な","危険な","快適な","厳しい"],c:2,e:"Make yourself comfortable in your new home.",lv:"lv2"},
+  {w:"concern",m:"心配・関心",o:["安心","心配・関心","喜び","怒り"],c:1,e:"My main concern is understanding Australian accents.",lv:"lv2"},
+  {w:"confident",m:"自信のある",o:["不安な","自信のある","恥ずかしい","緊張した"],c:1,e:"Be confident when speaking English with locals.",lv:"lv2"},
+  {w:"contribute",m:"貢献する",o:["貢献する","妨げる","減らす","無視する"],c:0,e:"You can contribute to class discussions in English.",lv:"lv2"},
+  {w:"convenient",m:"便利な",o:["不便な","便利な","重い","遠い"],c:1,e:"Australia has a convenient public transport system.",lv:"lv2"},
+  {w:"curious",m:"好奇心旺盛な",o:["無関心な","好奇心旺盛な","眠そうな","怒った"],c:1,e:"Be curious about Australian culture and language.",lv:"lv2"},
+  {w:"describe",m:"描写する・説明する",o:["沈黙する","描写する・説明する","隠す","忘れる"],c:1,e:"Can you describe your hometown in English?",lv:"lv2"},
+  {w:"develop",m:"発展させる・開発する",o:["壊す","発展させる・開発する","止める","隠す"],c:1,e:"Develop your English skills step by step.",lv:"lv2"},
+  {w:"effective",m:"効果的な",o:["効果的な","無効な","難しい","高価な"],c:0,e:"Immersion is the most effective way to learn English.",lv:"lv2"},
+  {w:"effort",m:"努力",o:["怠慢","努力","休息","失敗"],c:1,e:"It takes effort to become fluent in any language.",lv:"lv2"},
+  {w:"encourage",m:"励ます",o:["落胆させる","脅かす","励ます","批判する"],c:2,e:"Pomuchan will encourage you every step of the way!",lv:"lv2"},
+  {w:"environment",m:"環境",o:["生物","環境","技術","政治"],c:1,e:"The university environment is perfect for learning.",lv:"lv2"},
+  {w:"experience",m:"経験",o:["経験","想像","夢","理論"],c:0,e:"Studying abroad is a life-changing experience.",lv:"lv2"},
+  {w:"explain",m:"説明する",o:["説明する","隠す","混乱させる","嘘をつく"],c:0,e:"Can you explain that again in simpler English?",lv:"lv2"},
+  {w:"explore",m:"探検する・探る",o:["無視する","逃げる","探検する・探る","壊す"],c:2,e:"Explore the beautiful cities and nature of Australia.",lv:"lv2"},
+  {w:"focus",m:"集中する",o:["散漫になる","集中する","休む","諦める"],c:1,e:"Focus on listening to native speakers every day.",lv:"lv2"},
+  {w:"improve",m:"改善する・上達する",o:["悪化する","改善する・上達する","止める","諦める"],c:1,e:"Your English will improve rapidly in Australia.",lv:"lv2"},
+  {w:"include",m:"含む",o:["除外する","含む","隠す","避ける"],c:1,e:"The course includes speaking, listening, and writing.",lv:"lv2"},
+  {w:"increase",m:"増加する",o:["減少する","増加する","止まる","消える"],c:1,e:"Your vocabulary will increase every day.",lv:"lv2"},
+  {w:"involve",m:"関係する・含む",o:["除外する","避ける","関係する・含む","隠す"],c:2,e:"Learning a language involves making mistakes.",lv:"lv2"},
+  {w:"maintain",m:"維持する",o:["やめる","壊す","維持する","失う"],c:2,e:"Maintain a daily study habit for best results.",lv:"lv2"},
+  {w:"manage",m:"うまくやる・管理する",o:["失敗する","うまくやる・管理する","諦める","隠す"],c:1,e:"You will manage to communicate in English soon.",lv:"lv2"},
+  {w:"necessary",m:"必要な",o:["不必要な","必要な","可能な","難しい"],c:1,e:"Patience is necessary when learning a language.",lv:"lv2"},
+  {w:"opportunity",m:"機会・チャンス",o:["障害","機会・チャンス","問題","損失"],c:1,e:"Australia gives you many opportunities to practice English.",lv:"lv2"},
+  {w:"perform",m:"行う・演じる",o:["諦める","失敗する","行う・演じる","避ける"],c:2,e:"You will perform well in your English classes.",lv:"lv2"},
+  {w:"prepare",m:"準備する",o:["準備する","諦める","忘れる","失敗する"],c:0,e:"Prepare yourself for an amazing Australian adventure!",lv:"lv2"},
+  {w:"prevent",m:"防ぐ・妨げる",o:["助ける","防ぐ・妨げる","始める","増やす"],c:1,e:"Don't let fear prevent you from speaking English.",lv:"lv2"},
+  {w:"recognize",m:"認識する・気づく",o:["忘れる","認識する・気づく","隠す","避ける"],c:1,e:"You will start to recognize Australian slang quickly.",lv:"lv2"},
+  {w:"reduce",m:"減らす",o:["増やす","減らす","維持する","始める"],c:1,e:"Living abroad reduces your fear of speaking English.",lv:"lv2"},
+  {w:"respect",m:"尊重する・敬意",o:["軽蔑する","無視する","尊重する・敬意","批判する"],c:2,e:"Respect the local culture and customs in Australia.",lv:"lv2"},
+  {w:"responsible",m:"責任ある",o:["無責任な","責任ある","怠慢な","不注意な"],c:1,e:"Be responsible for your own learning journey.",lv:"lv2"},
+  {w:"suggest",m:"提案する",o:["提案する","反対する","拒否する","隠す"],c:0,e:"I suggest joining an English conversation club.",lv:"lv2"},
+  {w:"support",m:"支援する・サポート",o:["妨げる","批判する","支援する・サポート","無視する"],c:2,e:"Your friends and family will support you from Japan.",lv:"lv2"},
+  // 英検準1級レベル
+  {w:"ambiguous",m:"曖昧な・不明確な",o:["明確な","正確な","曖昧な・不明確な","詳細な"],c:2,e:"The instructions were ambiguous, so I asked my professor.",lv:"lv25"},
+  {w:"anticipate",m:"予想する・期待する",o:["後悔する","予想する・期待する","無視する","諦める"],c:1,e:"I anticipate that my English will improve a lot.",lv:"lv25"},
+  {w:"apparent",m:"明らかな・見かけ上の",o:["隠れた","曖昧な","明らかな・見かけ上の","不確かな"],c:2,e:"It was apparent that she was a native speaker.",lv:"lv25"},
+  {w:"assert",m:"主張する・断言する",o:["疑う","否定する","主張する・断言する","諦める"],c:2,e:"Assert your opinions confidently in class discussions.",lv:"lv25"},
+  {w:"assess",m:"評価する・査定する",o:["無視する","評価する・査定する","隠す","壊す"],c:1,e:"The teacher will assess your progress each month.",lv:"lv25"},
+  {w:"authentic",m:"本物の・真正な",o:["偽物の","本物の・真正な","普通の","安い"],c:1,e:"Try to have authentic conversations with native speakers.",lv:"lv25"},
+  {w:"barrier",m:"障壁・バリア",o:["橋","障壁・バリア","道","機会"],c:1,e:"Language is never an insurmountable barrier.",lv:"lv25"},
+  {w:"comprehensive",m:"包括的な",o:["限定的な","包括的な","浅い","一方的な"],c:1,e:"This is a comprehensive guide to Australian culture.",lv:"lv25"},
+  {w:"concede",m:"認める・譲歩する",o:["主張する","拒否する","認める・譲歩する","無視する"],c:2,e:"She conceded that her pronunciation needed work.",lv:"lv25"},
+  {w:"consequence",m:"結果・影響",o:["原因","始まり","結果・影響","意図"],c:2,e:"Hard work has positive consequences for language learning.",lv:"lv25"},
+  {w:"consistent",m:"一貫した",o:["変わりやすい","一貫した","不安定な","まれな"],c:1,e:"Be consistent with your daily English practice.",lv:"lv25"},
+  {w:"controversial",m:"議論を呼ぶ",o:["明らかな","論争の余地のない","議論を呼ぶ","単純な"],c:2,e:"Immigration is a controversial topic in Australia.",lv:"lv25"},
+  {w:"cope",m:"対処する",o:["逃げる","諦める","対処する","悪化させる"],c:2,e:"You will learn to cope with homesickness.",lv:"lv25"},
+  {w:"criteria",m:"基準",o:["結果","基準","方法","目標"],c:1,e:"The criteria for the scholarship are strict.",lv:"lv25"},
+  {w:"crucial",m:"非常に重要な",o:["些細な","普通の","非常に重要な","難しい"],c:2,e:"Listening skills are crucial for understanding Australians.",lv:"lv25"},
+  {w:"deduce",m:"推論する・推察する",o:["推測せずに答える","推論する・推察する","暗記する","無視する"],c:1,e:"Try to deduce the meaning of new words from context.",lv:"lv25"},
+  {w:"deliberate",m:"意図的な・慎重な",o:["偶然の","急いだ","意図的な・慎重な","無意識の"],c:2,e:"Make a deliberate effort to speak only English each day.",lv:"lv25"},
+  {w:"demonstrate",m:"実証する・示す",o:["隠す","示さない","実証する・示す","疑う"],c:2,e:"Demonstrate your language skills in every conversation.",lv:"lv25"},
+  {w:"derive",m:"引き出す・派生する",o:["与える","捨てる","引き出す・派生する","無視する"],c:2,e:"Derive pleasure from every English conversation you have.",lv:"lv25"},
+  {w:"despite",m:"〜にもかかわらず",o:["〜のために","〜と一緒に","〜にもかかわらず","〜のせいで"],c:2,e:"Despite her nerves, she spoke English confidently.",lv:"lv25"},
+  {w:"diminish",m:"減少する・弱まる",o:["増加する","強まる","減少する・弱まる","始まる"],c:2,e:"Your anxiety about speaking will diminish over time.",lv:"lv25"},
+  {w:"disrupt",m:"混乱させる",o:["助ける","整える","混乱させる","始める"],c:2,e:"Don't let jet lag disrupt your study routine.",lv:"lv25"},
+  {w:"diverse",m:"多様な",o:["均一な","単調な","多様な","限定的な"],c:2,e:"Australia is a diverse and multicultural country.",lv:"lv25"},
+  {w:"elaborate",m:"詳述する・精巧な",o:["簡単にする","省略する","詳述する・精巧な","無視する"],c:2,e:"Can you elaborate on your experience living abroad?",lv:"lv25"},
+  {w:"eliminate",m:"取り除く・排除する",o:["加える","増やす","取り除く・排除する","作る"],c:2,e:"Living in Australia will eliminate your fear of speaking.",lv:"lv25"},
+  {w:"emerge",m:"現れる・浮かび上がる",o:["消える","沈む","現れる・浮かび上がる","隠れる"],c:2,e:"Your true potential will emerge when you study abroad.",lv:"lv25"},
+  {w:"emphasize",m:"強調する",o:["軽視する","無視する","強調する","隠す"],c:2,e:"Teachers emphasize the importance of daily reading.",lv:"lv25"},
+  {w:"enhance",m:"高める・向上させる",o:["下げる","弱める","高める・向上させる","壊す"],c:2,e:"Living abroad will enhance your communication skills.",lv:"lv25"},
+  {w:"evaluate",m:"評価する",o:["無視する","評価する","壊す","作る"],c:1,e:"Evaluate your progress by taking practice tests.",lv:"lv25"},
+  {w:"exceed",m:"超える",o:["達しない","減る","超える","止まる"],c:2,e:"Your English will exceed your expectations!",lv:"lv25"},
+  {w:"explicit",m:"明示的な・はっきりした",o:["暗示的な","曖昧な","明示的な・はっきりした","隠れた"],c:2,e:"Give explicit instructions when you don't understand.",lv:"lv25"},
+  {w:"extensive",m:"広範な・大規模な",o:["限定的な","浅い","広範な・大規模な","わずかな"],c:2,e:"She has extensive knowledge of Australian history.",lv:"lv25"},
+  {w:"facilitate",m:"促進する・容易にする",o:["妨げる","複雑にする","促進する・容易にする","遅らせる"],c:2,e:"Technology facilitates language learning greatly.",lv:"lv25"},
+  {w:"fluctuate",m:"変動する",o:["安定する","固定される","変動する","止まる"],c:2,e:"Your confidence may fluctuate, but keep going!",lv:"lv25"},
+  {w:"generate",m:"生み出す・発生させる",o:["消費する","破壊する","生み出す・発生させる","失う"],c:2,e:"Immersion generates rapid language improvements.",lv:"lv25"},
+  {w:"hypothesis",m:"仮説",o:["事実","証明","仮説","結論"],c:2,e:"His hypothesis was that daily conversation is the best method.",lv:"lv25"},
+  {w:"implement",m:"実施する・実行する",o:["計画する","中断する","実施する・実行する","諦める"],c:2,e:"Implement a daily study schedule from day one.",lv:"lv25"},
+  {w:"incentive",m:"動機・インセンティブ",o:["障害","罰","動機・インセンティブ","制限"],c:2,e:"What is your incentive for learning English?",lv:"lv25"},
+  {w:"incorporate",m:"組み込む",o:["除外する","削除する","組み込む","分離する"],c:2,e:"Incorporate English into every part of your daily life.",lv:"lv25"},
+  {w:"inevitable",m:"避けられない",o:["防げる","選択できる","避けられない","一時的な"],c:2,e:"Making mistakes is inevitable when learning a language.",lv:"lv25"},
+  {w:"innovative",m:"革新的な",o:["古風な","従来の","革新的な","退屈な"],c:2,e:"Australia has innovative approaches to education.",lv:"lv25"},
+  {w:"insight",m:"洞察・深い理解",o:["表面的な見方","無知","洞察・深い理解","混乱"],c:2,e:"Living abroad gives you deep insight into another culture.",lv:"lv25"},
+  {w:"interpret",m:"解釈する・通訳する",o:["誤解する","無視する","解釈する・通訳する","隠す"],c:2,e:"It can be hard to interpret Australian humour at first.",lv:"lv25"},
+  {w:"legitimate",m:"合法的な・正当な",o:["違法な","不当な","合法的な・正当な","怪しい"],c:2,e:"She had a legitimate reason for missing class.",lv:"lv25"},
+  {w:"manipulate",m:"操作する",o:["諦める","正直に扱う","操作する","無視する"],c:2,e:"Don't manipulate situations; speak honestly in English.",lv:"lv25"},
+  {w:"minimize",m:"最小化する",o:["最大化する","増やす","最小化する","始める"],c:2,e:"Minimize distractions when studying English.",lv:"lv25"},
+  {w:"modify",m:"修正する・変更する",o:["固定する","維持する","修正する・変更する","壊す"],c:2,e:"Modify your accent gradually to be more natural.",lv:"lv25"},
+  {w:"mutual",m:"相互の",o:["一方的な","相互の","独立した","対立する"],c:1,e:"Mutual respect is important in any culture.",lv:"lv25"},
+  {w:"notion",m:"概念・考え",o:["事実","証明","概念・考え","方法"],c:2,e:"The notion that you can't learn a language as an adult is false.",lv:"lv25"},
+  {w:"perceive",m:"知覚する・理解する",o:["無視する","誤解する","知覚する・理解する","隠す"],c:2,e:"Australians may perceive directness as confidence.",lv:"lv25"},
+  {w:"persist",m:"持続する・固執する",o:["諦める","止まる","持続する・固執する","逃げる"],c:2,e:"Persist with your English studies every single day.",lv:"lv25"},
+  {w:"prohibit",m:"禁止する",o:["許可する","勧める","禁止する","助ける"],c:2,e:"Some student accommodation prohibits smoking.",lv:"lv25"},
+  {w:"pursue",m:"追求する",o:["逃げる","諦める","追求する","隠す"],c:2,e:"Pursue your dream of becoming fluent in English.",lv:"lv25"},
+  {w:"rational",m:"合理的な",o:["感情的な","不合理な","合理的な","衝動的な"],c:2,e:"Take a rational approach to your study plan.",lv:"lv25"},
+  {w:"reinforce",m:"強化する",o:["弱める","破壊する","強化する","無視する"],c:2,e:"Review your notes to reinforce new vocabulary.",lv:"lv25"},
+  {w:"reluctant",m:"気が進まない",o:["熱心な","喜んで","気が進まない","自信のある"],c:2,e:"Don't be reluctant to ask for help when needed.",lv:"lv25"},
+  {w:"resolve",m:"解決する・決意する",o:["諦める","悪化させる","解決する・決意する","隠す"],c:2,e:"Resolve to practice English speaking every day.",lv:"lv25"},
+  {w:"restrict",m:"制限する",o:["広げる","許可する","制限する","助ける"],c:2,e:"Don't restrict yourself to Japanese speakers.",lv:"lv25"},
+  {w:"subsequent",m:"その後の・続く",o:["以前の","最初の","その後の・続く","現在の"],c:2,e:"Subsequent lessons will build on what you learned today.",lv:"lv25"},
+  {w:"sustain",m:"維持する・持続する",o:["やめる","壊す","維持する・持続する","弱める"],c:2,e:"Sustain your motivation throughout your study abroad.",lv:"lv25"},
+  {w:"transform",m:"変容させる",o:["維持する","戻す","変容させる","壊す"],c:2,e:"Studying abroad will transform your perspective.",lv:"lv25"},
+  // 英検1級レベル
+  {w:"ameliorate",m:"改善する",o:["悪化させる","維持する","改善する","無視する"],c:2,e:"Good communication can ameliorate cultural misunderstandings.",lv:"lv1"},
+  {w:"ambivalent",m:"相反する感情を持つ",o:["確信している","相反する感情を持つ","楽観的な","悲観的な"],c:1,e:"She felt ambivalent about leaving Japan for Australia.",lv:"lv1"},
+  {w:"anomaly",m:"異常・例外",o:["一般的なケース","異常・例外","規則","標準"],c:1,e:"Understanding cultural anomalies helps you adapt faster.",lv:"lv1"},
+  {w:"arduous",m:"非常に困難な",o:["簡単な","楽しい","非常に困難な","普通の"],c:2,e:"The journey to fluency is arduous but rewarding.",lv:"lv1"},
+  {w:"austere",m:"厳格な・質素な",o:["華やか","贅沢な","厳格な・質素な","楽しい"],c:2,e:"Student life can be austere but character-building.",lv:"lv1"},
+  {w:"benevolent",m:"善意のある・慈悲深い",o:["悪意のある","無関心な","善意のある・慈悲深い","厳しい"],c:2,e:"Australians are often described as benevolent and friendly.",lv:"lv1"},
+  {w:"candid",m:"率直な・正直な",o:["曖昧な","偽りの","率直な・正直な","慎重な"],c:2,e:"Be candid about your language difficulties.",lv:"lv1"},
+  {w:"clandestine",m:"秘密の",o:["公開の","有名な","秘密の","一般的な"],c:2,e:"There were no clandestine meetings; everything was open.",lv:"lv1"},
+  {w:"cogent",m:"説得力のある",o:["弱い","曖昧な","説得力のある","単純な"],c:2,e:"She made a cogent argument for studying abroad.",lv:"lv1"},
+  {w:"complacent",m:"自己満足した",o:["向上心のある","謙虚な","自己満足した","熱心な"],c:2,e:"Don't become complacent; keep pushing yourself.",lv:"lv1"},
+  {w:"conjecture",m:"推測・憶測",o:["事実","証明","推測・憶測","確信"],c:2,e:"Based on conjecture, she guessed the word's meaning.",lv:"lv1"},
+  {w:"conscientious",m:"良心的な・誠実な",o:["怠慢な","不誠実な","良心的な・誠実な","無責任な"],c:2,e:"Be conscientious about completing your homework.",lv:"lv1"},
+  {w:"conspicuous",m:"目立つ・著しい",o:["目立たない","ありふれた","目立つ・著しい","普通の"],c:2,e:"Her progress was conspicuous to all her teachers.",lv:"lv1"},
+  {w:"corroborate",m:"裏付ける・確認する",o:["否定する","疑う","裏付ける・確認する","無視する"],c:2,e:"Her test results corroborate her excellent progress.",lv:"lv1"},
+  {w:"cynical",m:"皮肉な・冷笑的な",o:["楽観的な","信頼する","皮肉な・冷笑的な","熱心な"],c:2,e:"Don't be cynical about your ability to learn English.",lv:"lv1"},
+  {w:"debilitate",m:"衰弱させる・弱める",o:["強化する","助ける","衰弱させる・弱める","改善する"],c:2,e:"Homesickness can debilitate you if you let it.",lv:"lv1"},
+  {w:"denounce",m:"非難する・告発する",o:["称賛する","支持する","非難する・告発する","無視する"],c:2,e:"Don't denounce yourself for making mistakes.",lv:"lv1"},
+  {w:"discrepancy",m:"食い違い・矛盾",o:["一致","調和","食い違い・矛盾","協力"],c:2,e:"There was a discrepancy between her spoken and written English.",lv:"lv1"},
+  {w:"dogmatic",m:"独断的な",o:["柔軟な","開放的な","独断的な","謙虚な"],c:2,e:"Don't be dogmatic about how language should be learned.",lv:"lv1"},
+  {w:"dubious",m:"疑わしい",o:["確実な","信頼できる","疑わしい","明らかな"],c:2,e:"The translation seemed dubious, so I checked again.",lv:"lv1"},
+  {w:"egregious",m:"ひどい・とんでもない",o:["優れた","普通の","ひどい・とんでもない","小さな"],c:2,e:"That was an egregious mistake in pronunciation.",lv:"lv1"},
+  {w:"eloquent",m:"雄弁な・流暢な",o:["無口な","不明瞭な","雄弁な・流暢な","退屈な"],c:2,e:"She became an eloquent English speaker after one year.",lv:"lv1"},
+  {w:"ephemeral",m:"束の間の・はかない",o:["永続的な","長期の","束の間の・はかない","安定した"],c:2,e:"The feeling of being lost is ephemeral; it passes.",lv:"lv1"},
+  {w:"erudite",m:"博学な・学識のある",o:["無知な","学識のない","博学な・学識のある","単純な"],c:2,e:"The professor was erudite and inspiring.",lv:"lv1"},
+  {w:"euphemism",m:"婉曲表現",o:["直接表現","侮辱","婉曲表現","専門用語"],c:2,e:"Understanding euphemisms is key to natural English.",lv:"lv1"},
+  {w:"exacerbate",m:"悪化させる",o:["改善する","解決する","悪化させる","助ける"],c:2,e:"Avoiding conversations will exacerbate your anxiety.",lv:"lv1"},
+  {w:"fallacious",m:"誤った・欺瞞的な",o:["正確な","真実の","誤った・欺瞞的な","明確な"],c:2,e:"The fallacious belief that adults can't learn languages is wrong.",lv:"lv1"},
+  {w:"fastidious",m:"几帳面な・口うるさい",o:["大雑把な","無頓着な","几帳面な・口うるさい","怠慢な"],c:2,e:"Be fastidious about your grammar in written assignments.",lv:"lv1"},
+  {w:"formidable",m:"恐ろしい・手ごわい",o:["簡単な","弱い","恐ろしい・手ごわい","小さな"],c:2,e:"Fluency in a foreign language is a formidable achievement.",lv:"lv1"},
+  {w:"frugal",m:"質素な・倹約家の",o:["贅沢な","無駄遣いの","質素な・倹約家の","豊かな"],c:2,e:"Be frugal with money during your first months abroad.",lv:"lv1"},
+  {w:"gregarious",m:"社交的な",o:["内向的な","孤独な","社交的な","無関心な"],c:2,e:"Australians are generally gregarious and welcoming.",lv:"lv1"},
+  {w:"hamper",m:"妨げる・邪魔する",o:["助ける","促進する","妨げる・邪魔する","改善する"],c:2,e:"Fear of mistakes can hamper your English learning.",lv:"lv1"},
+  {w:"hypocritical",m:"偽善的な",o:["誠実な","正直な","偽善的な","率直な"],c:2,e:"It's hypocritical to pretend you understand when you don't.",lv:"lv1"},
+  {w:"immutable",m:"不変の",o:["変化する","一時的な","不変の","移り変わる"],c:2,e:"The immutable goal is to become fluent by October.",lv:"lv1"},
+  {w:"impetuous",m:"衝動的な",o:["慎重な","落ち着いた","衝動的な","合理的な"],c:2,e:"Don't be impetuous; think before you speak.",lv:"lv1"},
+  {w:"indigenous",m:"土着の・先住民の",o:["外来の","現代の","土着の・先住民の","輸入された"],c:2,e:"Learn about Australia's indigenous culture and history.",lv:"lv1"},
+  {w:"insidious",m:"陰険な・じわじわ広がる",o:["明らかな","正直な","陰険な・じわじわ広がる","一時的な"],c:2,e:"Complacency is insidious in language learning.",lv:"lv1"},
+  {w:"intrepid",m:"勇敢な・大胆な",o:["臆病な","慎重な","勇敢な・大胆な","内気な"],c:2,e:"Be intrepid and start conversations with strangers!",lv:"lv1"},
+  {w:"laconic",m:"簡潔な・無口な",o:["雄弁な","詳しい","簡潔な・無口な","おしゃべりな"],c:2,e:"His laconic reply surprised the verbose professor.",lv:"lv1"},
+  {w:"lethargic",m:"無気力な・眠そうな",o:["活発な","元気な","無気力な・眠そうな","熱心な"],c:2,e:"Don't become lethargic; keep your energy up!",lv:"lv1"},
+  {w:"lucid",m:"明晰な・わかりやすい",o:["混乱した","不明瞭な","明晰な・わかりやすい","複雑な"],c:2,e:"Her explanation was lucid and easy to understand.",lv:"lv1"},
+  {w:"meticulous",m:"細心の注意を払う",o:["大雑把な","不注意な","細心の注意を払う","怠慢な"],c:2,e:"Be meticulous when proofreading English essays.",lv:"lv1"},
+  {w:"mitigate",m:"和らげる・軽減する",o:["悪化させる","強める","和らげる・軽減する","増やす"],c:2,e:"Preparation can mitigate the stress of studying abroad.",lv:"lv1"},
+  {w:"nonchalant",m:"無頓着な・素知らぬ",o:["熱心な","緊張した","無頓着な・素知らぬ","心配した"],c:2,e:"Try to appear nonchalant even when you're nervous.",lv:"lv1"},
+  {w:"ostensible",m:"表向きの・見かけ上の",o:["本当の","隠れた","表向きの・見かけ上の","実際の"],c:2,e:"Her ostensible reason for studying was tourism.",lv:"lv1"},
+  {w:"prolific",m:"多産な・多作な",o:["少ししか生産しない","怠慢な","多産な・多作な","平均的な"],c:2,e:"She was a prolific writer of English essays.",lv:"lv1"},
+  {w:"prudent",m:"思慮深い・慎重な",o:["無謀な","軽率な","思慮深い・慎重な","衝動的な"],c:2,e:"It's prudent to save money before going abroad.",lv:"lv1"},
+  {w:"reticent",m:"無口な・内気な",o:["おしゃべりな","社交的な","無口な・内気な","雄弁な"],c:2,e:"Don't be reticent; speak up in class!",lv:"lv1"},
+  {w:"sagacious",m:"賢明な・洞察力のある",o:["愚かな","無知な","賢明な・洞察力のある","単純な"],c:2,e:"The sagacious student learned from every mistake.",lv:"lv1"},
+  {w:"tenacious",m:"粘り強い・執念深い",o:["すぐに諦める","弱い","粘り強い・執念深い","怠慢な"],c:2,e:"Be tenacious in your pursuit of English fluency.",lv:"lv1"},
+  {w:"ubiquitous",m:"どこにでもある",o:["まれな","珍しい","どこにでもある","限られた"],c:2,e:"English is ubiquitous in Australia.",lv:"lv1"},
+  {w:"verbose",m:"冗長な・口数の多い",o:["簡潔な","無口な","冗長な・口数の多い","明確な"],c:2,e:"Native speakers are rarely verbose; they speak naturally.",lv:"lv1"},
+  {w:"vigilant",m:"警戒した・用心深い",o:["無頓着な","不注意な","警戒した・用心深い","怠慢な"],c:2,e:"Be vigilant about your personal safety abroad.",lv:"lv1"},
+  {w:"volatile",m:"不安定な・爆発しやすい",o:["安定した","穏やかな","不安定な・爆発しやすい","永続的な"],c:2,e:"Exchange rates can be volatile, so plan your budget carefully.",lv:"lv1"},
+];
+
+// ===== CONVERSATION QUESTIONS (Australian context) =====
+const convoQ = [
+  // カフェ
+  {s:"☕ メルボルンのカフェにて",q:"Barista: 'What can I get for you?'\nYou: '___'",o:["I'll have a flat white, please.","Bring me coffee now.","I am wanting coffee.","Coffee, yes."],c:0,exp:"「フラットホワイト」はオーストラリア発祥のコーヒー。丁寧な注文には'I'll have ~, please.'を使います。"},
+  {s:"☕ カフェにて",q:"Barista: 'For here or takeaway?'\nYou: '___'",o:["I want drink here.","I'll have it here, thanks.","Yes, give me.","I am staying."],c:1,exp:"オーストラリアでは「持ち帰り」を'takeaway'と言います（アメリカ英語の'to go'に相当）。"},
+  {s:"☕ カフェにて（オーダー後）",q:"Barista: 'Can I get a name for the order?'\nYou: '___'",o:["It's [name], thanks.","My name is [name] and I am a student.","Why do you need my name?","Name is not important."],c:0,exp:"注文時に名前を聞かれたら、シンプルに'It's [name], thanks.'が自然です。"},
+  {s:"☕ カフェ（支払い）",q:"Barista: 'That'll be $6.50.'\nYou: '___'",o:["Here you go." ,"This is too expensive!","I have money.","Pay now."],c:0,exp:"支払い時は'Here you go.'（はい、どうぞ）が自然な表現です。"},
+  {s:"☕ カフェ（席を探す）",q:"You want to sit down. You ask: '___'",o:["Is this seat taken?","This seat is for me.","I will sit here.","Move please."],c:0,exp:"「この席は空いていますか？」は'Is this seat taken?'が最も自然な英語表現です。"},
+  // スーパー
+  {s:"🛒 ウールワースにて",q:"You can't find something. You ask a staff member: '___'",o:["Excuse me, could you help me find the pasta aisle?","Where is pasta?","I need pasta, give me.","Pasta location please."],c:0,exp:"丁寧な依頼には'Excuse me, could you help me...?'が最も適切です。"},
+  {s:"🛒 スーパーのレジにて",q:"Cashier: 'Do you have a loyalty card?'\nYou: '___'",o:["No, I don't, sorry.","What is loyalty card?","I don't understand you.","No card, no."],c:0,exp:"'No, I don't, sorry.'がシンプルで丁寧な返答です。ウールワースはEveryday Rewards、コールズはFlybuysカードがあります。"},
+  {s:"🛒 スーパーにて",q:"Cashier: 'Would you like a bag?'\nYou: '___'",o:["Yes, please." ,"Give me bag.","Bag is needed.","Yes bag want."],c:0,exp:"オーストラリアはレジ袋が有料です。'Yes, please.'または'No, thanks, I have my own.'が自然です。"},
+  // 交通・道案内
+  {s:"🚌 バス停にて",q:"You want to know if this bus goes to the city. You ask: '___'",o:["Excuse me, does this bus go to the city centre?","This bus, city?","Is bus going city?","City bus?"],c:0,exp:"丁寧な質問は'Excuse me, does this bus go to ~?'を使います。"},
+  {s:"🚊 電車の中で",q:"You're not sure about your stop. You ask: '___'",o:["Excuse me, could you tell me when we reach Central Station?","Tell me Central Station.","Central Station where?","Station stop time?"],c:0,exp:"'Could you tell me when...?'は礼儀正しい間接的な質問の形です。"},
+  {s:"🗺 道を尋ねる",q:"You are lost. You ask a local: '___'",o:["Excuse me, I'm a bit lost. Could you point me in the right direction to the university?","I am lost, help me.","University where?","Tell me university road."],c:0,exp:"'I'm a bit lost'は柔らかい表現。'Could you point me in the right direction?'は慣用的な言い回しです。"},
+  {s:"🗺 道を教える",q:"Someone asks: 'How do I get to the beach?'\nYou: '___'",o:["Go straight ahead and turn left at the traffic lights. It's about a 10-minute walk.","Beach is over there.","Go, then turn.","Very close, just walk."],c:0,exp:"道案内は方向と目印を明確に示します。'straight ahead', 'turn left/right', 'traffic lights'などの表現が重要です。"},
+  // 大学
+  {s:"🎓 大学の事務局にて",q:"You need to enrol in a subject. You say: '___'",o:["I'd like to enrol in the Advanced English course, please.","I want English class.","English course, give me.","Enrol me English."],c:0,exp:"丁寧な依頼は'I'd like to ~, please.'を使います。"},
+  {s:"🎓 授業中",q:"You don't understand the teacher. You say: '___'",o:["I'm sorry, could you repeat that more slowly?","What? Repeat.","Speak slowly now.","I no understand."],c:0,exp:"'I'm sorry, could you...?'は丁寧な依頼の定番表現です。"],"},
+  {s:"🎓 クラスメートと",q:"You want to form a study group. You say: '___'",o:["Would anyone be interested in forming a study group?","Study group, who wants?","Let's study together group.","Join my study group."],c:0,exp:"'Would anyone be interested in...?'は提案の丁寧な言い方です。"},
+  {s:"🎓 教授へのメールの書き出し",q:"You email your professor. The correct opening is: '___'",o:["Dear Professor Smith, I hope this email finds you well.","Hi teacher, how are you?","Hello Prof, I write email.","Dear Sir, I am student."],c:0,exp:"フォーマルなメールは'Dear + タイトル + 名前'で始めます。'I hope this email finds you well.'も定番表現です。"},
+  {s:"🎓 発表の始め方",q:"You start your class presentation. You say: '___'",o:["Good morning, everyone. Today I'd like to talk about Australian wildlife.","I speak now about animals.","Hello, my topic is animals.","Today I say things about wildlife."],c:0,exp:"プレゼンは'Good morning/afternoon, everyone.'で挨拶し、'I'd like to talk about...'で話題を導入します。"},
+  // 住居探し
+  {s:"🏠 不動産屋にて",q:"Agent: 'What are you looking for?'\nYou: '___'",o:["I'm looking for a furnished room close to the university, within my budget of $200 per week.","I need room near university.","Cheap room close to school please.","Give me apartment."],c:0,exp:"'I'm looking for ~'で要望を伝えます。'furnished'（家具付き）、'per week'（週払い）はオーストラリアの賃貸で頻出表現です。"},
+  {s:"🏠 ルームメートと",q:"Roommate: 'Is it okay if I have friends over on weekends?'\nYou: '___'",o:["That's fine with me, as long as it's not too loud.","OK fine.","Yes do it.","Friends, yes, OK."],c:0,exp:"'That's fine with me, as long as...'は条件を付けた同意の自然な表現です。"},
+  // 医療
+  {s:"🏥 病院の受付にて",q:"Receptionist: 'What seems to be the problem?'\nYou: '___'",o:["I've had a sore throat and fever for three days.","My throat hurts and I hot.","Three days sick.","I sick, help me."],c:0,exp:"症状を説明するには'I've had ~'（〜が続いている）が適切です。医師への説明は具体的に。"},
+  {s:"🏥 薬局にて",q:"You have a headache. You ask: '___'",o:["Could I get something for a headache?","Give me headache medicine.","I have headache, medicine.","Headache pills please want."],c:0,exp:"'Could I get something for ~?'は薬局での自然な表現です。"},
+  // 仕事
+  {s:"💼 アルバイトの面接にて",q:"Interviewer: 'Tell me about yourself.'\nYou: '___'",o:["I'm an international student from Japan, studying English at the university. I'm hardworking and eager to learn.","I am Japanese. I study English. I want work.","My name is [name] and I come from Japan.","I am student from Japan and I like working."],c:0,exp:"自己紹介では出身、状況、性格・意欲を簡潔にまとめます。",""},
+  {s:"💼 面接にて",q:"Interviewer: 'Why do you want this job?'\nYou: '___'",o:["I'd love to improve my English while gaining work experience in Australia.","I need money.","Because I want practice English.","Job is good for me."],c:0,exp:"'I'd love to ~'は熱意を示す表現。目的をポジティブに伝えましょう。"},
+  {s:"💼 職場にて",q:"Colleague: 'Can you cover my shift on Saturday?'\nYou: '___'",o:["I'm sorry, I already have plans on Saturday.","No, I busy Saturday.","Saturday I cannot.","No plan Saturday change."],c:0,exp:"断りは'I'm sorry'で始め、理由を添えます。"},
+  // 社交・友達
+  {s:"🤝 友達を誘う",q:"You want to invite a friend to the beach. You say: '___'",o:["Do you want to come to the beach with me this weekend?","Beach, you come?","Let's going beach this weekend.","Come beach with me."],c:0,exp:"誘いは'Do you want to...?'または'Would you like to...?'を使います。"},
+  {s:"🤝 パーティーにて",q:"You meet someone new at a party. You say: '___'",o:["Hi, I'm [name]. How do you know the host?","Hello, I am [name]. Nice to meet you. You?","Hi, what is your name?","Hello, I Japanese student."],c:0,exp:"パーティーでの会話の入り方として'How do you know the host?'は自然な話のきっかけです。"},
+  {s:"🤝 趣味について",q:"New friend: 'What do you like doing in your free time?'\nYou: '___'",o:["I enjoy hiking and exploring the local cafés. What about you?","I like hiking and café.","I enjoy hiking, café, and things.","Free time I do hiking."],c:0,exp:"趣味を共有した後、'What about you?'と相手に質問を返すのが自然な会話の流れです。"},
+  // オーストラリアの文化・スラング
+  {s:"🇦🇺 オーストラリアの挨拶",q:"An Australian says: 'G'day, how ya going?'\nYou: '___'",o:["Pretty good, thanks! And you?","I am going to school.","I walk to university.","Yes, I going fine."],c:0,exp:"'G'day'は'Good day'の略。'How ya going?'は'How are you?'の意味。'Pretty good, thanks!'が自然な返答です。"},
+  {s:"🇦🇺 オーストラリア英語",q:"Your friend says: 'Let's have brekkie together!'\nWhat does 'brekkie' mean?",o:["朝食","昼食","夕食","おやつ"],c:0,exp:"'Brekkie'は'breakfast'（朝食）の略語。オーストラリア人は単語を短くする傾向があります（arvo=afternoon, servo=service station等）。"},
+  {s:"🇦🇺 オーストラリアのスラング",q:"Someone says: 'That's arvo sorted!'\nWhat does 'arvo' mean?",o:["午後","朝","夜","週末"],c:0,exp:"'Arvo'は'afternoon'（午後）の略。'That's sorted!'は「それで解決した！」という意味です。"},
+  {s:"🇦🇺 感謝の表現",q:"Someone helps you. The most Australian way to say thanks is: '___'",o:["Cheers, mate!","Thank you very much sir.","I am grateful.","Thanks a lot, friend."],c:0,exp:"'Cheers, mate!'はオーストラリアで最もカジュアルな感謝の表現です。'Mate'は友達・親しい人への呼び掛け。"},
+  {s:"🇦🇺 食事の誘い",q:"Friend: 'Wanna grab a bite to eat?'\nYou: '___'",o:["Sure, I'm starving! Where do you want to go?","Yes, I want eating food.","I also hungry.","OK eating now."],c:0,exp:"'Grab a bite'は「軽く食事する」という表現。'I'm starving!'は「お腹ぺこぺこ」のカジュアルな言い方。"},
+  {s:"🇦🇺 天気の話",q:"Local: 'Scorcher today, isn't it?'\nYou: '___'",o:["Absolutely! I'm not used to this heat yet.","Yes, the weather is hot today.","Temperature is high.","Hot yes very."],c:0,exp:"'Scorcher'は「猛烈に暑い日」。'I'm not used to...'は「〜に慣れていない」という重要表現です。"},
+  {s:"🇦🇺 買い物",q:"Shop assistant: 'Just browsing today?'\nYou: '___'",o:["Actually, I'm looking for a jacket.","Yes I am browsing.","No, I want buy.","I look jacket please."],c:0,exp:"'Just browsing'（見ているだけ）への返答で、'Actually, I'm looking for...'は自然な切り返しです。"},
+  // アカデミック英語
+  {s:"📝 エッセイの書き出し",q:"The best way to begin an academic essay is: '___'",o:["This essay will argue that climate change is the most pressing issue of our time.","I will write about climate change in this essay.","Climate change is very important and I will discuss it.","This essay is about climate change."],c:0,exp:"アカデミックエッセイは'This essay will argue that...'など明確なテーゼ文で始めます。"},
+  {s:"📝 グループワーク",q:"You disagree politely in a group discussion. You say: '___'",o:["That's an interesting point, but I'm not sure I agree because...","You are wrong.","I don't think so.","No, that is incorrect."],c:0,exp:"'That's an interesting point, but...'は相手の意見を認めてから反論する、学術的な議論のマナーです。"},
+  {s:"📝 質問する",q:"In a lecture, you want to ask a question. You say: '___'",o:["Excuse me, may I ask a question about the second point?","I have question.","Question! Listen to me.","Professor, question?"],c:0,exp:"'May I ask a question about...?'は授業での丁寧な割り込み表現です。"},
+  // 緊急・トラブル
+  {s:"🆘 迷子になった",q:"You are lost and need help. You say: '___'",o:["Excuse me, I think I'm lost. Could you help me find my way to...?","I am lost! Help!","Where am I? Lost!","Lost, need help me please."],c:0,exp:"困ったときも丁寧に。'Excuse me'から始め、'Could you help me...?'と依頼します。"},
+  {s:"🆘 体調不良",q:"You feel unwell at work. You tell your manager: '___'",o:["I'm sorry, I'm not feeling well. Would it be possible to leave early today?","I sick. Go home.","I feel bad. Can I go?","Not well. Go now?"],c:0,exp:"'I'm not feeling well'は体調不良の丁寧な表現。'Would it be possible to...?'は上司への慎重な依頼です。"},
+  {s:"🆘 間違いを謝る",q:"You accidentally bump into someone. You say: '___'",o:["Oh, I'm so sorry! Are you okay?","Sorry!","Excuse, sorry.","Oh, my fault!"],c:0,exp:"'I'm so sorry! Are you okay?'は相手の状態を気遣う完全な謝罪表現です。"},
+  // レストラン
+  {s:"🍽 レストランにて",q:"Waiter: 'Are you ready to order?'\nYou: '___'",o:["Could I have a few more minutes, please?","Wait, not ready.","Give me more time.","Not ready yet."],c:0,exp:"'Could I have a few more minutes?'は丁寧な時間の依頼です。"],"},
+  {s:"🍽 注文する",q:"You want to order. You say: '___'",o:["I'll have the grilled salmon with a side salad, please.","Give me salmon.","Salmon and salad.","I want grilled salmon."],c:0,exp:"注文は'I'll have ~, please.'が自然です。'a side salad'（サイドサラダ）も覚えましょう。"},
+  {s:"🍽 料理に問題があるとき",q:"Your food is cold. You politely tell the waiter: '___'",o:["Excuse me, I think there might be a problem with my meal. It seems a bit cold.","This food is cold!","Hey, cold food!","My food cold, change it."],c:0,exp:"クレームも丁寧に。'I think there might be a problem with...'は間接的な問題提起の方法です。"},
+  // 銀行
+  {s:"🏦 銀行にて",q:"You want to open a bank account. You say: '___'",o:["I'd like to open a savings account, please.","Open account for me.","I want bank account.","Give me account please."],c:0,exp:"'I'd like to ~, please.'はフォーマルな場での丁寧な依頼の定番です。"},
+  // 電話
+  {s:"📱 電話にて",q:"You call a doctor's office. Receptionist: 'How can I help you?'\nYou: '___'",o:["I'd like to make an appointment to see a doctor, please.","I want see doctor.","Appointment please.","Doctor appointment now."],c:0,exp:"電話での予約は'I'd like to make an appointment...'が適切です。"},
+  {s:"📱 電話（聞こえないとき）",q:"You can't hear clearly on the phone. You say: '___'",o:["I'm sorry, could you speak up a little? I'm having trouble hearing you.","Speak louder!","What? Louder please.","I can't hear, speak more loud."],c:0,exp:"'Could you speak up a little?'は「少し大きな声で話してください」の丁寧な表現。"},
+  // 褒める・コメント
+  {s:"🌟 褒め言葉に返す",q:"Someone says: 'Your English is really good!'\nYou: '___'",o:["Thank you! I've been working really hard on it.","Thank you, I know.","Yes, I am good at English.","Thanks, not really good."],c:0,exp:"褒められたら'Thank you!'と受け取り、努力を伝えましょう。日本人が言いがちな'No, no, not at all'は不自然です。"},
+  {s:"🌟 感謝への返答",q:"Someone thanks you. The most natural Australian response is: '___'",o:["No worries!","You are welcome, sir.","It is fine.","Not a problem, my friend."],c:0,exp:"'No worries!'はオーストラリアで最もよく使われる'You're welcome'の表現です。"},
+  // 将来の計画
+  {s:"🌏 留学後の話",q:"Friend: 'What are your plans after your studies?'\nYou: '___'",o:["I'm hoping to stay in Australia for a while and gain some work experience.","I go back Japan after study.","I don't know plan yet.","After study I will decide."],c:0,exp:"'I'm hoping to...'は将来の希望を表す表現。'gain work experience'（職務経験を積む）は重要フレーズ。"},
+  {s:"🌏 目標を伝える",q:"Classmate: 'What do you want to achieve by the end of the year?'\nYou: '___'",o:["I'd love to be able to hold a natural conversation with any native speaker.","I want speak English good.","My goal is English fluency.","I hope good English speaker."],c:0,exp:"'I'd love to be able to...'は目標を柔らかく伝える表現。'hold a conversation'（会話を続ける）も重要です。"},
+];
+
+// ===== APP STATE =====
+const GOAL_VOCAB = 500;
+const GOAL_CONVO = 500;
+
+let state = {
+  mode: null,
+  questions: [],
+  currentIdx: 0,
+  score: 0,
+  wrongAnswers: [],
+  isReview: false,
+  sessionSize: 20,
+};
+
+function loadData() {
+  return JSON.parse(localStorage.getItem('pomupom') || '{"vocabDone":0,"convoDone":0,"scores":[],"wrongVocab":[],"wrongConvo":[]}');
+}
+function saveData(d) { localStorage.setItem('pomupom', JSON.stringify(d)); }
+
+function updateHomeStats() {
+  const d = loadData();
+  document.getElementById('stat-vocab').textContent = d.vocabDone;
+  document.getElementById('stat-convo').textContent = d.convoDone;
+  const pct = Math.round((d.vocabDone + d.convoDone) / (GOAL_VOCAB + GOAL_CONVO) * 100);
+  document.getElementById('stat-total').textContent = pct + '%';
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() { showScreen('home'); updateHomeStats(); }
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startMode(mode) {
+  state.mode = mode;
+  state.isReview = false;
+  state.wrongAnswers = [];
+  state.score = 0;
+  state.currentIdx = 0;
+  const pool = mode === 'vocab' ? vocabQ : convoQ;
+  state.questions = shuffle(pool).slice(0, state.sessionSize);
+  document.getElementById('quiz-mode-title').textContent = mode === 'vocab' ? '📖 単語テスト' : '💬 会話練習';
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function startReview() {
+  const d = loadData();
+  const wrongs = [...(d.wrongVocab || []), ...(d.wrongConvo || [])];
+  if (wrongs.length === 0) {
+    alert('🎉 復習する問題がありません！素晴らしい！');
+    return;
+  }
+  state.mode = 'review';
+  state.isReview = true;
+  state.wrongAnswers = [];
+  state.score = 0;
+  state.currentIdx = 0;
+  state.questions = shuffle(wrongs).slice(0, Math.min(20, wrongs.length));
+  document.getElementById('quiz-mode-title').textContent = '🔄 復習モード';
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = state.questions[state.currentIdx];
+  const total = state.questions.length;
+  const pct = (state.currentIdx / total) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${state.currentIdx + 1} / ${total} 問`;
+
+  const isVocab = q.w !== undefined;
+  document.getElementById('question-badge').textContent = isVocab ? '📖 単語' : '💬 会話';
+
+  if (isVocab) {
+    document.getElementById('question-word').textContent = q.w;
+    document.getElementById('question-reading').textContent = '';
+    document.getElementById('question-situation').style.display = 'none';
+    document.getElementById('question-text').style.display = 'none';
+    // Add level badge
+    const badge = document.getElementById('question-badge');
+    badge.innerHTML = `📖 単語 <span class="level-badge ${q.lv}">${q.lv === 'lv2' ? '2級' : q.lv === 'lv25' ? '準1級' : '1級'}</span>`;
+  } else {
+    document.getElementById('question-word').textContent = '';
+    document.getElementById('question-reading').textContent = '';
+    const sit = document.getElementById('question-situation');
+    sit.style.display = 'block';
+    sit.textContent = q.s;
+    const txt = document.getElementById('question-text');
+    txt.style.display = 'block';
+    txt.innerHTML = q.q.replace(/\n/g, '<br>').replace(/___/g, '<span class="question-blank">___</span>');
+  }
+
+  const opts = document.getElementById('options');
+  opts.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.o.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById('feedback-box').classList.remove('show');
+}
+
+function selectAnswer(idx) {
+  const q = state.questions[state.currentIdx];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => { b.classList.add('disabled'); b.onclick = null; });
+
+  const correct = q.c;
+  btns[idx].classList.add(idx === correct ? 'correct' : 'wrong');
+  if (idx !== correct) btns[correct].classList.add('correct');
+
+  const fb = document.getElementById('feedback-box');
+  const fr = document.getElementById('feedback-result');
+  const fe = document.getElementById('feedback-example');
+  const fexp = document.getElementById('feedback-exp');
+
+  if (idx === correct) {
+    state.score++;
+    fr.textContent = '⭕ 正解！すごい！';
+    fr.className = 'feedback-result ok';
+  } else {
+    state.wrongAnswers.push(q);
+    fr.textContent = `❌ 不正解。正解は「${q.o[correct]}」`;
+    fr.className = 'feedback-result ng';
+  }
+
+  if (q.w) {
+    fe.innerHTML = `<strong>例文：</strong> ${q.e}`;
+  } else {
+    fe.innerHTML = `<strong>解説：</strong>`;
+  }
+  fexp.textContent = q.exp || (q.e || '');
+
+  const nb = document.getElementById('next-btn');
+  nb.textContent = state.currentIdx + 1 >= state.questions.length ? '結果を見る 🎉' : '次の問題へ →';
+  fb.classList.add('show');
+}
+
+function nextQuestion() {
+  state.currentIdx++;
+  if (state.currentIdx >= state.questions.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  const total = state.questions.length;
+  const score = state.score;
+  const pct = Math.round(score / total * 100);
+
+  document.getElementById('result-score').innerHTML = `${score}<span>/${total}</span>`;
+
+  let msg, emoji;
+  if (pct === 100) { msg = '完璧！パーフェクト！🌟'; emoji = '🥇'; }
+  else if (pct >= 80) { msg = '素晴らしい！よく頑張った！'; emoji = '🎉'; }
+  else if (pct >= 60) { msg = 'いいね！もう少しだよ！'; emoji = '😊'; }
+  else if (pct >= 40) { msg = '頑張って！復習しよう！'; emoji = '💪'; }
+  else { msg = 'ぽむちゃんも応援してるよ！一緒に復習しよう！'; emoji = '🍮'; }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('result-sub').textContent = `正答率 ${pct}%`;
+
+  // Save score
+  const d = loadData();
+  const now = new Date();
+  const dateStr = `${now.getMonth()+1}/${now.getDate()} ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`;
+  d.scores.unshift({ mode: state.mode, score, total, pct, date: dateStr });
+  if (d.scores.length > 30) d.scores.pop();
+
+  // Update done counts
+  if (state.mode === 'vocab') d.vocabDone = Math.min(GOAL_VOCAB, (d.vocabDone || 0) + score);
+  if (state.mode === 'convo') d.convoDone = Math.min(GOAL_CONVO, (d.convoDone || 0) + score);
+
+  // Save wrong answers
+  if (state.wrongAnswers.length > 0) {
+    const key = (state.mode === 'vocab' || state.isReview) ? 'wrongVocab' : 'wrongConvo';
+    // Use convo wrongs for convo mode
+    if (state.mode === 'convo') {
+      d.wrongConvo = [...(d.wrongConvo || []), ...state.wrongAnswers].slice(-50);
+    } else {
+      d.wrongVocab = [...(d.wrongVocab || []), ...state.wrongAnswers].slice(-50);
+    }
+  } else {
+    if (state.mode === 'vocab') d.wrongVocab = (d.wrongVocab || []).filter(q => !state.questions.some(sq => sq.w === q.w));
+    if (state.mode === 'convo') d.wrongConvo = (d.wrongConvo || []).filter(q => !state.questions.some(sq => sq.s === q.s));
+  }
+  saveData(d);
+
+  // Show wrong list
+  const wrongList = document.getElementById('wrong-list');
+  const reviewBtn = document.getElementById('review-wrong-btn');
+  if (state.wrongAnswers.length > 0) {
+    reviewBtn.style.display = 'block';
+    wrongList.innerHTML = `<div class="wrong-title">❌ 間違えた問題 (${state.wrongAnswers.length}問)</div>`;
+    state.wrongAnswers.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'wrong-item';
+      if (q.w) {
+        div.innerHTML = `<div class="wrong-word">${q.w}</div><div class="wrong-correct">✓ ${q.m}</div><div class="wrong-example">${q.e}</div>`;
+      } else {
+        div.innerHTML = `<div class="wrong-word" style="font-size:13px">${q.s}</div><div class="wrong-correct">✓ ${q.o[q.c]}</div><div class="wrong-example">${q.exp||''}</div>`;
+      }
+      wrongList.appendChild(div);
+    });
+  } else {
+    reviewBtn.style.display = 'none';
+    wrongList.innerHTML = '<div style="text-align:center;padding:20px;color:var(--correct);font-weight:700;">🎉 全問正解！パーフェクト！</div>';
+  }
+
+  showScreen('result');
+}
+
+function retryQuiz() {
+  if (state.mode === 'review') { startReview(); }
+  else { startMode(state.mode); }
+}
+
+function reviewWrong() {
+  const d = loadData();
+  const pool = [...(d.wrongVocab || []), ...(d.wrongConvo || [])];
+  state.mode = 'review';
+  state.isReview = true;
+  state.wrongAnswers = [];
+  state.score = 0;
+  state.currentIdx = 0;
+  state.questions = shuffle(pool).slice(0, Math.min(20, pool.length));
+  document.getElementById('quiz-mode-title').textContent = '🔄 復習モード';
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function showScores() {
+  const d = loadData();
+  const container = document.getElementById('score-history');
+  if (!d.scores || d.scores.length === 0) {
+    container.innerHTML = '<div class="no-scores">まだ記録がありません。<br>チャレンジしてみよう！🍮</div>';
+  } else {
+    container.innerHTML = '';
+    d.scores.forEach(s => {
+      const div = document.createElement('div');
+      div.className = 'score-entry';
+      const icons = { vocab: '📖', convo: '💬', review: '🔄' };
+      const names = { vocab: '単語テスト', convo: '会話練習', review: '復習モード' };
+      div.innerHTML = `
+        <div class="score-type" style="background:var(--yellow-light)">${icons[s.mode]||'📖'}</div>
+        <div class="score-info">
+          <div class="score-name">${names[s.mode]||s.mode}</div>
+          <div class="score-date">${s.date} · ${s.score}/${s.total}問</div>
+        </div>
+        <div class="score-pct">${s.pct}%</div>`;
+      container.appendChild(div);
+    });
+  }
+  showScreen('scores');
+}
+
+// Init
+updateHomeStats();
+</script>
+</body>
+</html>
