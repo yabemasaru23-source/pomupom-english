@@ -30,6 +30,7 @@ body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;backgroun
 .home-title{font-size:22px;font-weight:900;color:var(--brown);line-height:1.3;text-shadow:1px 1px 0 var(--yellow);}
 .home-subtitle{font-size:12px;color:var(--brown-light);margin-top:4px;}
 .purin-wrap{display:flex;justify-content:center;margin:10px 0;}
+.hero-logo{width:100%;max-width:320px;height:auto;border-radius:22px;border:4px solid var(--yellow);box-shadow:0 4px 16px rgba(139,90,43,.18);display:block;}
 .stats-bar{display:flex;gap:8px;margin:10px 0;}
 .stat-card{flex:1;background:var(--white);border-radius:16px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(139,90,43,.12);border:2px solid var(--yellow);}
 .stat-num{font-size:24px;font-weight:900;color:var(--brown);}
@@ -56,11 +57,13 @@ body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;backgroun
 .question-badge{display:inline-block;background:var(--yellow);color:var(--brown);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;}
 .question-word{font-size:28px;font-weight:900;color:var(--brown);text-align:center;letter-spacing:2px;}
 .question-reading{font-size:12px;color:var(--brown-light);text-align:center;margin-top:4px;}
-.question-situation{font-size:12px;color:var(--brown-light);margin-bottom:8px;padding:6px 10px;background:var(--cream);border-radius:10px;}
-.question-text{font-size:16px;color:var(--text);line-height:1.6;}
-.question-blank{color:var(--brown);font-weight:700;}
+.question-situation{font-size:13px;font-weight:700;color:var(--brown);margin-bottom:12px;padding:8px 12px;background:var(--yellow-light);border-left:4px solid var(--yellow);border-radius:0 10px 10px 0;}
+.question-text{font-size:17px;color:var(--text);line-height:1.9;font-weight:500;letter-spacing:.2px;}
+.question-text .speaker{display:inline-block;font-weight:800;color:var(--brown);background:var(--cream);padding:1px 8px;border-radius:8px;margin-right:6px;font-size:13px;}
+.question-text .line{display:block;margin-bottom:6px;}
+.question-blank{display:inline-block;color:var(--orange);font-weight:900;border-bottom:3px solid var(--orange);line-height:1.2;padding:0 4px;}
 .options{display:grid;gap:10px;}
-.option-btn{background:var(--white);border:2px solid #e8d5b0;border-radius:16px;padding:14px 16px;font-size:15px;color:var(--text);cursor:pointer;text-align:left;transition:.2s;display:flex;align-items:center;gap:10px;}
+.option-btn{background:var(--white);border:2px solid #e8d5b0;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.6;color:var(--text);cursor:pointer;text-align:left;transition:.2s;display:flex;align-items:flex-start;gap:10px;}
 .option-btn:active{transform:scale(.98);}
 .option-btn .opt-letter{width:28px;height:28px;border-radius:50%;background:var(--yellow-light);color:var(--brown);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .option-btn.correct{border-color:var(--correct);background:#f0fff0;}
@@ -70,11 +73,18 @@ body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;backgroun
 .option-btn.disabled{cursor:not-allowed;}
 .feedback-box{background:var(--white);border-radius:18px;padding:16px;margin-top:12px;border:2px solid var(--yellow);display:none;}
 .feedback-box.show{display:block;}
-.feedback-result{font-size:18px;font-weight:700;text-align:center;margin-bottom:8px;}
+.feedback-result{font-size:17px;font-weight:800;text-align:center;margin-bottom:10px;line-height:1.5;}
 .feedback-result.ok{color:var(--correct);}
 .feedback-result.ng{color:var(--wrong);}
-.feedback-example{font-size:13px;color:var(--text);line-height:1.6;margin-bottom:10px;}
-.feedback-exp{font-size:12px;color:var(--brown-light);line-height:1.5;}
+.feedback-example{font-size:15px;color:var(--text);line-height:1.8;margin-bottom:10px;padding:10px 12px;background:var(--cream);border-radius:12px;}
+.feedback-exp{font-size:13.5px;color:var(--text);line-height:1.8;}
+
+/* QUIZ NAV */
+.quiz-nav{display:flex;gap:8px;margin-top:12px;}
+.nav-btn{flex:1;background:var(--white);border:2px solid var(--yellow);border-radius:14px;padding:11px 8px;font-size:13px;font-weight:700;color:var(--brown);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;}
+.nav-btn:active{transform:scale(.97);}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed;}
+.nav-btn.home{border-color:var(--pink);}
 .next-btn{width:100%;background:linear-gradient(135deg,var(--yellow),var(--orange));border:none;border-radius:16px;padding:14px;font-size:16px;font-weight:700;color:var(--brown);cursor:pointer;margin-top:10px;}
 .next-btn:active{transform:scale(.98);}
 
@@ -118,6 +128,30 @@ body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;backgroun
 .lv2{background:#dff0d8;color:#3c763d;}
 .lv25{background:#fcf8e3;color:#8a6d3b;}
 .lv1{background:#f2dede;color:#a94442;}
+.lvbiz{background:#e3e9f7;color:#33518f;}
+
+/* JA translation under fill-in question */
+.question-ja{font-size:12px;color:var(--brown-light);margin-top:10px;padding-top:8px;border-top:1px dashed #e8d5b0;line-height:1.5;}
+
+/* 4-mode stats */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0;}
+.stats-grid .stat-card{padding:8px 4px;}
+.stats-grid .stat-num{font-size:18px;}
+.stats-grid .stat-label{font-size:9px;}
+.total-bar{background:var(--white);border:2px solid var(--yellow);border-radius:16px;padding:10px 12px;margin-bottom:4px;box-shadow:0 2px 8px rgba(139,90,43,.12);}
+.total-bar-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--brown-light);margin-bottom:6px;}
+.total-bar-top strong{font-size:16px;color:var(--brown);}
+.total-bar-track{height:10px;background:#f0e0c0;border-radius:10px;overflow:hidden;}
+.total-bar-fill{height:100%;background:linear-gradient(90deg,var(--yellow),var(--orange));border-radius:10px;transition:.5s;}
+
+/* 3-column mode grid */
+.mode-grid{grid-template-columns:1fr 1fr 1fr;}
+.mode-btn{padding:14px 6px;border-radius:18px;}
+.mode-btn .mode-icon{font-size:26px;}
+.mode-btn .mode-name{font-size:12px;margin-top:4px;}
+.mode-btn .mode-sub{font-size:9px;}
+.mode-btn.fill{border-color:#C3B1E1;background:linear-gradient(135deg,#f6f1ff,#fff9e6);}
+.mode-btn.biz{border-color:#9EC5D8;background:linear-gradient(135deg,#eef7fb,#fff9e6);}
 
 /* Decorative dots */
 .dots-top{position:fixed;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--yellow) 0,var(--yellow) 20px,var(--orange) 20px,var(--orange) 40px);max-width:480px;margin:0 auto;z-index:50;}
@@ -130,10 +164,13 @@ body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;backgroun
 <div id="screen-home" class="screen active">
   <div class="home-header">
     <div class="home-title">🍮 ぽむちゃん 英語頑張れ！</div>
-    <div class="home-subtitle">オーストラリア留学まであと6ヶ月！一緒に頑張ろう🌟</div>
+    <div class="home-subtitle" id="home-countdown">オーストラリア出国まであと3ヶ月！一緒に頑張ろう🌟</div>
   </div>
   <div class="purin-wrap">
-    <svg viewBox="0 0 220 260" width="160" height="190" xmlns="http://www.w3.org/2000/svg">
+    <!-- logo.png があればそれを、無ければ下のSVGイラストを表示する -->
+    <img id="hero-logo" class="hero-logo" src="logo.png" alt="ぽむちゃんと仲間たち"
+         onerror="this.style.display='none';document.getElementById('hero-svg').style.display='block';">
+    <svg id="hero-svg" style="display:none" viewBox="0 0 220 260" width="160" height="190" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="68" cy="88" rx="20" ry="16" fill="#FFD93D"/>
       <ellipse cx="152" cy="88" rx="20" ry="16" fill="#FFD93D"/>
       <circle cx="110" cy="112" r="68" fill="#FFD93D"/>
@@ -157,35 +194,56 @@ body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;backgroun
       <ellipse cx="138" cy="260" rx="26" ry="10" fill="#FFD93D"/>
     </svg>
   </div>
-  <div class="stats-bar">
+  <div class="total-bar">
+    <div class="total-bar-top">
+      <span>ぜんぶで <strong id="stat-goal">0</strong> 問</span>
+      <span>達成率 <strong id="stat-total">0%</strong></span>
+    </div>
+    <div class="total-bar-track"><div class="total-bar-fill" id="total-bar-fill" style="width:0%"></div></div>
+  </div>
+  <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-num" id="stat-vocab">0</div>
-      <div class="stat-label">単語クリア</div>
+      <div class="stat-label">📖 単語</div>
     </div>
     <div class="stat-card">
       <div class="stat-num" id="stat-convo">0</div>
-      <div class="stat-label">会話クリア</div>
+      <div class="stat-label">💬 会話</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" id="stat-total">0%</div>
-      <div class="stat-label">達成率</div>
+      <div class="stat-num" id="stat-fill">0</div>
+      <div class="stat-label">✏️ 穴埋め</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-biz">0</div>
+      <div class="stat-label">💼 実務</div>
     </div>
   </div>
   <div class="mode-grid">
     <div class="mode-btn vocab" onclick="startMode('vocab')">
       <div class="mode-icon">📖</div>
       <div class="mode-name">単語テスト</div>
-      <div class="mode-sub">500問チャレンジ</div>
+      <div class="mode-sub" id="cnt-vocab"></div>
     </div>
     <div class="mode-btn convo" onclick="startMode('convo')">
       <div class="mode-icon">💬</div>
-      <div class="mode-name">会話練習</div>
-      <div class="mode-sub">500問チャレンジ</div>
+      <div class="mode-name">日常会話</div>
+      <div class="mode-sub" id="cnt-convo"></div>
+    </div>
+    <div class="mode-btn fill" onclick="startMode('fill')">
+      <div class="mode-icon">✏️</div>
+      <div class="mode-name">穴埋め問題</div>
+      <div class="mode-sub" id="cnt-fill"></div>
+    </div>
+    <div class="mode-btn biz" onclick="startMode('biz')">
+      <div class="mode-icon">💼</div>
+      <div class="mode-name">実務英会話</div>
+      <div class="mode-sub" id="cnt-biz"></div>
     </div>
     <div class="mode-btn review" onclick="startReview()">
       <div class="mode-icon">🔄</div>
       <div class="mode-name">復習モード</div>
-      <div class="mode-sub">間違えた問題</div>
+      <div class="mode-sub" id="cnt-review">間違えた問題</div>
     </div>
     <div class="mode-btn scores" onclick="showScores()">
       <div class="mode-icon">🏆</div>
@@ -193,15 +251,16 @@ body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;backgroun
       <div class="mode-sub">記録を見る</div>
     </div>
   </div>
-  <div style="text-align:center;font-size:11px;color:var(--brown-light);margin-top:8px;">
-    🇦🇺 英検2級〜1級レベル対応 | 1000問制覇を目指そう！
+  <div style="text-align:center;font-size:11px;color:var(--brown-light);margin-top:8px;line-height:1.6;">
+    🇦🇺 英検2級〜1級＋ビジネス実務レベル対応<br>
+    選択肢は毎回シャッフルされます 🔀
   </div>
 </div>
 
 <!-- QUIZ -->
 <div id="screen-quiz" class="screen">
   <div class="quiz-header">
-    <button class="back-btn" onclick="goHome()">←</button>
+    <button class="back-btn" onclick="confirmQuitQuiz()" title="ホームに戻る">🏠</button>
     <div class="quiz-title" id="quiz-mode-title">単語テスト</div>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
@@ -219,6 +278,11 @@ body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;backgroun
     <div class="feedback-example" id="feedback-example"></div>
     <div class="feedback-exp" id="feedback-exp"></div>
     <button class="next-btn" id="next-btn" onclick="nextQuestion()">次の問題へ →</button>
+  </div>
+  <div class="quiz-nav">
+    <button class="nav-btn" id="prev-btn" onclick="prevQuestion()">← 前の問題</button>
+    <button class="nav-btn" id="skip-btn" onclick="nextQuestion()">スキップ →</button>
+    <button class="nav-btn home" onclick="confirmQuitQuiz()">🏠 TOPへ</button>
   </div>
 </div>
 
@@ -426,6 +490,47 @@ const vocabQ = [
   {w:"verbose",m:"冗長な・口数の多い",o:["簡潔な","無口な","冗長な・口数の多い","明確な"],c:2,e:"Native speakers are rarely verbose; they speak naturally.",lv:"lv1"},
   {w:"vigilant",m:"警戒した・用心深い",o:["無頓着な","不注意な","警戒した・用心深い","怠慢な"],c:2,e:"Be vigilant about your personal safety abroad.",lv:"lv1"},
   {w:"volatile",m:"不安定な・爆発しやすい",o:["安定した","穏やかな","不安定な・爆発しやすい","永続的な"],c:2,e:"Exchange rates can be volatile, so plan your budget carefully.",lv:"lv1"},
+  // 実務・ビジネス語彙
+  {w:"negotiate",m:"交渉する",o:["交渉する","拒否する","黙認する","延期する"],c:0,e:"We need to negotiate the delivery terms with the supplier.",lv:"lvbiz"},
+  {w:"invoice",m:"請求書",o:["領収書","見積書","請求書","納品書"],c:2,e:"Please issue the invoice by the end of this month.",lv:"lvbiz"},
+  {w:"deadline",m:"締め切り・納期",o:["開始日","締め切り・納期","休日","予算"],c:1,e:"We're working to a tight deadline on this project.",lv:"lvbiz"},
+  {w:"estimate",m:"見積もり・概算する",o:["確定額","見積もり・概算する","請求する","値引きする"],c:1,e:"Could you send me a rough estimate by Wednesday?",lv:"lvbiz"},
+  {w:"revenue",m:"収益・売上高",o:["経費","負債","収益・売上高","資本金"],c:2,e:"Revenue grew by 12% compared with last quarter.",lv:"lvbiz"},
+  {w:"margin",m:"利益率・利ざや",o:["総額","利益率・利ざや","割引","手数料"],c:1,e:"Our profit margin is too thin to offer a further discount.",lv:"lvbiz"},
+  {w:"stakeholder",m:"利害関係者",o:["競合他社","利害関係者","顧客のみ","株主のみ"],c:1,e:"We should get buy-in from all the key stakeholders first.",lv:"lvbiz"},
+  {w:"procurement",m:"調達・購買",o:["販売","調達・購買","製造","配送"],c:1,e:"The procurement team handles all supplier contracts.",lv:"lvbiz"},
+  {w:"outsource",m:"外部委託する",o:["内製化する","外部委託する","廃止する","買収する"],c:1,e:"We decided to outsource our customer support to a local firm.",lv:"lvbiz"},
+  {w:"delegate",m:"権限委任する・任せる",o:["独占する","権限委任する・任せる","監視する","解雇する"],c:1,e:"A good manager knows how to delegate tasks effectively.",lv:"lvbiz"},
+  {w:"prioritize",m:"優先順位をつける",o:["優先順位をつける","後回しにする","均等に扱う","放置する"],c:0,e:"Let's prioritize the tasks that affect the client directly.",lv:"lvbiz"},
+  {w:"streamline",m:"効率化する・合理化する",o:["複雑にする","効率化する・合理化する","中止する","拡大する"],c:1,e:"We streamlined the approval process from five steps to two.",lv:"lvbiz"},
+  {w:"escalate",m:"上位に報告する・深刻化する",o:["解決する","上位に報告する・深刻化する","無視する","縮小する"],c:1,e:"If the client isn't satisfied, please escalate it to me.",lv:"lvbiz"},
+  {w:"leverage",m:"活用する・てこ入れする",o:["浪費する","活用する・てこ入れする","隠す","放棄する"],c:1,e:"We can leverage our existing network to find new clients.",lv:"lvbiz"},
+  {w:"benchmark",m:"基準・指標",o:["例外","基準・指標","失敗例","予算"],c:1,e:"Let's use last year's figures as a benchmark.",lv:"lvbiz"},
+  {w:"compliance",m:"法令遵守・コンプライアンス",o:["違反","法令遵守・コンプライアンス","交渉","監視"],c:1,e:"All staff must complete the compliance training by June.",lv:"lvbiz"},
+  {w:"liability",m:"責任・負債",o:["資産","権利","責任・負債","利益"],c:2,e:"The contract limits our liability to the value of the order.",lv:"lvbiz"},
+  {w:"reimburse",m:"払い戻す・立替を精算する",o:["請求する","払い戻す・立替を精算する","没収する","延滞する"],c:1,e:"The company will reimburse you for travel expenses.",lv:"lvbiz"},
+  {w:"turnover",m:"離職率・売上高",o:["残業時間","離職率・売上高","採用数","在庫数"],c:1,e:"High staff turnover is hurting team productivity.",lv:"lvbiz"},
+  {w:"onboarding",m:"新人受け入れ・導入研修",o:["退職手続き","新人受け入れ・導入研修","昇進審査","人事評価"],c:1,e:"The onboarding process takes about two weeks.",lv:"lvbiz"},
+  {w:"quota",m:"ノルマ・割当量",o:["賞与","ノルマ・割当量","定時","休暇"],c:1,e:"She hit her sales quota three months in a row.",lv:"lvbiz"},
+  {w:"forecast",m:"予測・見通し",o:["実績","予測・見通し","記録","報告書"],c:1,e:"Our sales forecast for next quarter looks optimistic.",lv:"lvbiz"},
+  {w:"milestone",m:"節目・重要な到達点",o:["障害","節目・重要な到達点","遅延","予算超過"],c:1,e:"Completing the prototype is a major milestone.",lv:"lvbiz"},
+  {w:"deliverable",m:"成果物・納品物",o:["会議資料のみ","成果物・納品物","経費","作業時間"],c:1,e:"The final deliverable is due on the 20th.",lv:"lvbiz"},
+  {w:"scope",m:"範囲・スコープ",o:["予算","期間","範囲・スコープ","人員"],c:2,e:"That request is outside the scope of the current contract.",lv:"lvbiz"},
+  {w:"allocate",m:"割り当てる・配分する",o:["回収する","割り当てる・配分する","削除する","隠す"],c:1,e:"We've allocated two engineers to this project.",lv:"lvbiz"},
+  {w:"audit",m:"監査",o:["監査","販促","面接","研修"],c:0,e:"The external audit starts next Monday.",lv:"lvbiz"},
+  {w:"subsidiary",m:"子会社",o:["本社","子会社","競合","代理店"],c:1,e:"They set up a subsidiary in Sydney last year.",lv:"lvbiz"},
+  {w:"merger",m:"合併",o:["分社化","倒産","合併","上場"],c:2,e:"The merger will create the largest firm in the sector.",lv:"lvbiz"},
+  {w:"dividend",m:"配当金",o:["給与","配当金","税金","手数料"],c:1,e:"The board approved a higher dividend this year.",lv:"lvbiz"},
+  {w:"overhead",m:"間接費・諸経費",o:["直接材料費","間接費・諸経費","売上","人件費のみ"],c:1,e:"Working remotely helped us cut overhead costs.",lv:"lvbiz"},
+  {w:"inventory",m:"在庫",o:["注文書","在庫","出荷","返品"],c:1,e:"We're carrying too much inventory in the warehouse.",lv:"lvbiz"},
+  {w:"logistics",m:"物流・段取り",o:["物流・段取り","広告","会計","法務"],c:0,e:"The logistics of shipping to Japan are complicated.",lv:"lvbiz"},
+  {w:"tender",m:"入札",o:["入札","値引き","返品","保証"],c:0,e:"We submitted a tender for the government contract.",lv:"lvbiz"},
+  {w:"clause",m:"条項",o:["前書き","条項","署名","付録"],c:1,e:"Please check the confidentiality clause carefully.",lv:"lvbiz"},
+  {w:"breach",m:"違反・不履行",o:["遵守","違反・不履行","更新","締結"],c:1,e:"Late delivery would be a breach of contract.",lv:"lvbiz"},
+  {w:"waiver",m:"権利放棄・免除",o:["権利行使","権利放棄・免除","罰則","保証"],c:1,e:"They signed a waiver of the late-payment penalty.",lv:"lvbiz"},
+  {w:"arrears",m:"滞納・未払い",o:["前払い","滞納・未払い","過払い","値引き"],c:1,e:"The account is three months in arrears.",lv:"lvbiz"},
+  {w:"remittance",m:"送金",o:["請求","送金","返品","保管"],c:1,e:"Please email us once the remittance has been made.",lv:"lvbiz"},
+  {w:"itinerary",m:"旅程・スケジュール表",o:["請求書","旅程・スケジュール表","名刺","契約書"],c:1,e:"I'll send you the itinerary for the Sydney trip.",lv:"lvbiz"},
 ];
 
 // ===== CONVERSATION QUESTIONS (Australian context) =====
@@ -496,11 +601,229 @@ const convoQ = [
   // 将来の計画
   {s:"🌏 留学後の話",q:"Friend: 'What are your plans after your studies?'\nYou: '___'",o:["I'm hoping to stay in Australia for a while and gain some work experience.","I go back Japan after study.","I don't know plan yet.","After study I will decide."],c:0,exp:"'I'm hoping to...'は将来の希望を表す表現。'gain work experience'（職務経験を積む）は重要フレーズ。"},
   {s:"🌏 目標を伝える",q:"Classmate: 'What do you want to achieve by the end of the year?'\nYou: '___'",o:["I'd love to be able to hold a natural conversation with any native speaker.","I want speak English good.","My goal is English fluency.","I hope good English speaker."],c:0,exp:"'I'd love to be able to...'は目標を柔らかく伝える表現。'hold a conversation'（会話を続ける）も重要です。"},
+  // 追加：日常会話（相づち・聞き返し・気配り）
+  {s:"👂 聞き取れなかったとき",q:"You missed what someone said. The most natural response is: '___'",o:["Sorry, I didn't catch that. Could you say it again?","I don't listen you.","Repeat it.","Again please one time."],c:0,exp:"'I didn't catch that.'は「聞き取れませんでした」の最頻出表現。'I don't understand'より自然です。"},
+  {s:"👂 相づち",q:"Your friend tells you good news. A natural reaction is: '___'",o:["Oh, that's brilliant! Congratulations!","That is good news for you.","I see. OK.","Really? Is it true?"],c:0,exp:"英会話は相づちが命。'That's brilliant / awesome / fantastic!'で感情を出すと会話が続きます。"},
+  {s:"👂 確認する",q:"You want to check you understood correctly. You say: '___'",o:["So, just to make sure I've got this right — you want it by Friday?","You say Friday, yes?","Friday, right? Correct?","I understand Friday."],c:0,exp:"'Just to make sure I've got this right'は誤解を防ぐ確認の定番。実務でも極めて重要です。"},
+  {s:"👂 言葉が出てこないとき",q:"You can't remember a word. You say: '___'",o:["Sorry, how do you say... it's the thing you use to open a bottle?","I forget English word.","Word is gone from my head.","I cannot say."],c:0,exp:"言い換え（paraphrasing）力が会話力。'it's the thing you use to ~'で説明すれば伝わります。"},
+  {s:"👂 考える時間を稼ぐ",q:"You need a moment to think. A natural filler is: '___'",o:["That's a good question. Let me think for a second.","Wait. I think now.","Silence please.","Mmm... I don't know."],c:0,exp:"'Let me think for a second.'は沈黙を埋める万能表現。面接でも使えます。"},
+  {s:"🤝 断る（やわらかく）",q:"A friend invites you but you can't go. You say: '___'",o:["I'd love to, but I've already got something on that night.","No, I cannot go.","Sorry, busy.","Maybe next time, bye."],c:0,exp:"'I'd love to, but...'は断りの黄金パターン。'I've got something on'は「予定が入っている」の口語表現。"},
+  {s:"🤝 お願いする",q:"You need a big favour from a friend. You say: '___'",o:["I hate to ask, but would you mind helping me move on Saturday?","Help me Saturday.","Can you help? I need.","You must help me please."],c:0,exp:"'I hate to ask, but...'は言いにくい依頼の前置き。'Would you mind ~ing?'とセットで覚えましょう。"},
+  {s:"🤝 割り勘",q:"After dinner with friends, you say: '___'",o:["Shall we split the bill?","We pay same money.","Everyone pay own food.","Divide money now."],c:0,exp:"'split the bill'＝割り勘。'Let's go halves.'（2人で半分）も頻出です。"},
+  {s:"🏠 シェアハウスのトラブル",q:"Your housemate keeps leaving dishes. You say: '___'",o:["Hey, would you mind washing up after yourself? It'd really help.","You always leave dishes. Bad.","Wash dishes please always.","Dishes are dirty again."],c:0,exp:"苦情も'Would you mind ~ing?'＋'It'd really help.'で角が立ちません。"},
+  {s:"🏠 大家さんへの連絡",q:"The heater is broken. You message your landlord: '___'",o:["Hi, the heater in the living room has stopped working. Would you be able to arrange a repair?","Heater broken. Fix now.","My heater is not good.","Please come my house."],c:0,exp:"'has stopped working'（現在完了）で状況を、'Would you be able to ~?'で丁寧に依頼します。"},
+  {s:"🚕 タクシーにて",q:"You get in a taxi. You say: '___'",o:["Could you take me to Central Station, please?","Central Station go.","I want Central Station.","Drive Central Station."],c:0,exp:"'Could you take me to ~, please?'がタクシーの定番。降車時は'Just here is fine, thanks.'"},
+  {s:"✈️ 入国審査にて",q:"Officer: 'What's the purpose of your visit?'\nYou: '___'",o:["I'm here to study English for six months.","Study.","I come for English school six months.","Purpose is study English."],c:0,exp:"入国審査は簡潔かつ完全な文で。'I'm here to ~'＋期間が最も明快です。"},
+  {s:"📞 予約の変更",q:"You need to change an appointment. You say: '___'",o:["I'm afraid something has come up. Could I reschedule for next week?","I change appointment.","Cannot come. Other day.","Change day please, sorry."],c:0,exp:"'Something has come up.'は「用事ができた」の便利表現。'reschedule'は必須語彙です。"},
+  {s:"🛠 返品・交換",q:"The item you bought is faulty. You say: '___'",o:["I bought this yesterday, but it's faulty. Could I get a refund or an exchange?","This is broken. Money back.","Bad item. Change it.","I want return this thing."],c:0,exp:"'faulty'（不良品）、'refund'（返金）、'exchange'（交換）はセットで覚えましょう。"},
+  {s:"💬 意見を求める",q:"You want your friend's opinion. You say: '___'",o:["What do you reckon?","What is your thinking?","Tell me your opinion now.","You think what?"],c:0,exp:"'What do you reckon?'はオーストラリアで非常によく使う「どう思う？」のカジュアル表現です。"},
+  {s:"💬 やんわり同意しない",q:"You partly disagree with a friend. You say: '___'",o:["I see what you mean, but I'm not so sure about that.","You are wrong about it.","No, I disagree you.","That is not correct."],c:0,exp:"'I see what you mean, but...'は関係を壊さずに反対意見を述べる基本形です。"},
+  {s:"💬 話題を変える",q:"You want to change the subject. You say: '___'",o:["By the way, did you hear about the concert next month?","Stop this talk.","New topic now.","I change the subject."],c:0,exp:"'By the way'（ところで）、'Speaking of which'（そういえば）が自然な話題転換です。"},
+  {s:"💬 会話を終える",q:"You need to leave a conversation politely. You say: '___'",o:["It was great chatting, but I'd better get going.","I go now. Bye.","Talk finished. Goodbye.","Sorry, I leave."],c:0,exp:"'I'd better get going.'は「そろそろ行かなきゃ」の定番。会話の終わり方も英語力です。"},
+  {s:"🎓 課題の延長を頼む",q:"You need an extension on an assignment. You email: '___'",o:["I'm writing to ask whether it might be possible to request a short extension on the essay.","Please give me more time for essay.","I cannot finish essay. Extension.","Give me extension please teacher."],c:0,exp:"'I'm writing to ask whether it might be possible to ~'は最上級に丁寧な依頼文です。"},
+  {s:"🎓 フィードバックを求める",q:"You want feedback on your draft. You say: '___'",o:["Would you mind having a look at my draft and letting me know what you think?","Read my draft.","Check my paper please and say.","Give me feedback now."],c:0,exp:"'Would you mind having a look at ~?'は依頼の圧を下げる万能フレーズです。"},
+  {s:"🤝 初対面のスモールトーク",q:"You've just been introduced to someone. A good follow-up is: '___'",o:["So what brings you to Melbourne?","Where do you live and work?","Why are you here?","Tell me about you."],c:0,exp:"'What brings you to ~?'は「なぜここに？」の自然な聞き方。初対面の定番です。"},
+  {s:"🤝 共感を示す",q:"A friend says they failed an exam. You say: '___'",o:["Oh no, that's rough. Are you okay?","That is bad for you.","You must study more.","Don't worry, it's fine."],c:0,exp:"'That's rough.'は「それはつらいね」。まず共感、次にアドバイスが会話の順序です。"},
+  {s:"🇦🇺 誘いへの返事",q:"Friend: 'Fancy a barbie this Sunday?'\nYou: '___'",o:["Sounds great! What should I bring?","What is barbie?","Yes I come Sunday.","Barbie is good idea."],c:0,exp:"'barbie'＝barbecue（バーベキュー）。'What should I bring?'（何を持っていこう？）が礼儀です。"},
+  {s:"🇦🇺 オージースラング",q:"Someone says: 'She'll be right, mate.'\nWhat does it mean?",o:["なんとかなるよ、大丈夫だよ","彼女は正しい","右に行って","彼女が来るよ"],c:0,exp:"'She'll be right.'はオーストラリア独特の「大丈夫、なんとかなる」という励まし表現です。"},
+  {s:"🇦🇺 オージースラング",q:"Your colleague says: 'I'll do it this arvo, no dramas.'\nWhat does 'no dramas' mean?",o:["問題ないよ","劇はないよ","急いでいる","難しい"],c:0,exp:"'No dramas'＝'No worries'＝「問題ないよ」。オーストラリアの超頻出フレーズです。"},
+  {s:"🇦🇺 オージースラング",q:"A friend says: 'Let's catch up for a cuppa.'\nWhat is a 'cuppa'?",o:["お茶・コーヒー一杯","カップ麺","試合","小銭"],c:0,exp:"'cuppa'＝a cup of tea/coffee。'catch up'は「会って近況を話す」という意味です。"},
+  {s:"🇦🇺 会計時",q:"At the counter the staff says: 'Tap and go?'\nYou: '___'",o:["Yeah, card's fine, thanks.","What is tap?","I pay money.","Tap yes go yes."],c:0,exp:"'Tap and go'は非接触決済のこと。オーストラリアはほぼキャッシュレスです。"},
+  {s:"🏥 予約を取る",q:"On the phone with a clinic. Receptionist: 'When would suit you?'\nYou: '___'",o:["Would Thursday morning work? Anytime after nine is fine for me.","Thursday morning I want.","Any time is OK for me.","Nine o'clock Thursday."],c:0,exp:"'Would ~ work?'＋'anytime after ~ is fine'で柔軟に日程調整できます。"},
+  {s:"🆘 財布をなくした",q:"You lost your wallet. At the police station you say: '___'",o:["I'd like to report a lost wallet. I think I left it on the tram this morning.","My wallet is gone. Find it.","I lost wallet, help.","Wallet missing today tram."],c:0,exp:"'I'd like to report ~'は警察・窓口での正式な届け出表現です。"},
+  {s:"🆘 誤解を解く",q:"Someone misunderstood you. You say: '___'",o:["Sorry, that's not quite what I meant. Let me put it another way.","No, you understand wrong.","I did not say that.","You are mistaken about me."],c:0,exp:"'That's not quite what I meant.'＋'Let me put it another way.'は誤解を修復する最良の型です。"},
+];
+
+// ===== FILL-IN-THE-BLANK QUESTIONS (穴埋め) =====
+const fillQ = [
+  // ビジネスメール定型
+  {s:"📧 ビジネスメール",q:"I'm writing to follow ___ on my previous email.",o:["up","in","out","over"],c:0,exp:"follow up on ~ =「〜の件で追って連絡する」。催促メールの最頻出表現です。",ja:"先日のメールの件で、追ってご連絡しております。"},
+  {s:"📧 ビジネスメール",q:"Please find ___ the invoice for last month.",o:["attached","attaching","attachment","to attach"],c:0,exp:"Please find attached ~ =「〜を添付いたします」。過去分詞 attached を使います。",ja:"先月分の請求書を添付いたします。"},
+  {s:"📧 ビジネスメール",q:"I look forward ___ from you.",o:["to hearing","to hear","hearing","for hearing"],c:0,exp:"look forward to の to は前置詞なので、後ろは動名詞（-ing）になります。最頻出のひっかけ。",ja:"ご返信をお待ちしております。"},
+  {s:"📧 ビジネスメール",q:"I apologise ___ the delay in getting back to you.",o:["for","of","with","to"],c:0,exp:"apologise for + 事柄／apologise to + 人。返信遅れの定型文です。",ja:"ご返信が遅くなり申し訳ございません。"},
+  {s:"📧 ビジネスメール",q:"Could you please ___ me know by Friday?",o:["let","make","have","tell"],c:0,exp:"let + 人 + know =「〜に知らせる」。tell なら tell me となり let の位置には入りません。",ja:"金曜日までにお知らせいただけますでしょうか。"},
+  {s:"📧 ビジネスメール",q:"I'm writing with ___ to the contract we discussed.",o:["regard","regards","regarded","regardless"],c:0,exp:"with regard to =「〜に関して」。単数形 regard が正解（Best regards の regards とは別物）。",ja:"先日ご相談した契約の件でご連絡しております。"},
+  {s:"📧 ビジネスメール",q:"I'd appreciate ___ if you could reply by noon.",o:["it","that","this","you"],c:0,exp:"I'd appreciate it if ~ の it は省略できません。丁寧な依頼の定型です。",ja:"正午までにご返信いただけますと幸いです。"},
+  {s:"📧 ビジネスメール",q:"As ___ our conversation yesterday, I've prepared the draft.",o:["per","to","of","from"],c:0,exp:"as per ~ =「〜のとおり」。as per our conversation / as per your request が定番。",ja:"昨日のお話のとおり、ドラフトを作成いたしました。"},
+  {s:"📧 ビジネスメール",q:"Please don't hesitate to ___ in touch if you need anything.",o:["get","take","do","make"],c:0,exp:"get in touch =「連絡を取る」。keep in touch は「連絡を取り続ける」で意味が違います。",ja:"ご入用の際はお気軽にご連絡ください。"},
+  {s:"📧 ビジネスメール",q:"I'm just writing to ___ you that the meeting has been moved.",o:["let you know","inform","announce","notice"],c:1,exp:"inform + 人 + that ~ の形が正しい語法。notice に「通知する」の他動詞用法はありません。",ja:"会議が変更になった旨、お知らせいたします。"},
+  {s:"📧 ビジネスメール",q:"Thank you ___ advance for your help.",o:["in","on","at","for"],c:0,exp:"Thank you in advance =「あらかじめお礼申し上げます」。依頼メールの締めの定番。",ja:"ご協力に前もってお礼申し上げます。"},
+  {s:"📧 ビジネスメール",q:"I'll get back to you ___ the details by Thursday.",o:["with","for","about to","in"],c:0,exp:"get back to 人 with 情報 =「〜の詳細を持って改めて連絡する」。",ja:"詳細については木曜日までに改めてご連絡いたします。"},
+  // 会議・打ち合わせ
+  {s:"🗓 会議",q:"Let's ___ the meeting to next Tuesday.",o:["push back","push down","push away","push over"],c:0,exp:"push back a meeting =「会議を後ろ倒しにする」。前倒しは bring forward。",ja:"会議を来週火曜に後ろ倒ししましょう。"},
+  {s:"🗓 会議",q:"Could we ___ up a call for Wednesday morning?",o:["set","take","make","give"],c:0,exp:"set up a call/meeting =「打ち合わせを設定する」。実務で最もよく使う動詞句。",ja:"水曜の午前に電話会議を設定できますか。"},
+  {s:"🗓 会議",q:"I'm afraid I have a ___ at that time. Could we try 3pm?",o:["clash","crash","crush","clap"],c:0,exp:"a clash =「予定の重複」。イギリス・オーストラリア英語で頻出（米では conflict）。",ja:"あいにくその時間は予定が重なっています。15時ではいかがでしょう。"},
+  {s:"🗓 会議",q:"Let's ___ this offline and move on to the next item.",o:["take","get","put","bring"],c:0,exp:"take it offline =「この件は別途話しましょう」。会議を脱線させない定番フレーズ。",ja:"この件は別途にして、次の議題に進みましょう。"},
+  {s:"🗓 会議",q:"Just to ___ up, we've agreed on three action points.",o:["sum","add","put","wrap"],c:0,exp:"sum up =「要約する」。wrap up は「終える」で、この文脈では sum up が自然。",ja:"まとめますと、3つのアクションで合意しました。"},
+  {s:"🗓 会議",q:"Sorry, could I just ___ in here for a second?",o:["jump","join","enter","come"],c:0,exp:"jump in =「話に割り込む」。会議で発言権を取るときの丁寧な入り方です。",ja:"すみません、少しだけ発言してもよろしいですか。"},
+  {s:"🗓 会議",q:"Let's ___ a decision on this by the end of the week.",o:["reach","take","do","get"],c:0,exp:"reach a decision =「決定に至る」。make a decision も可ですが take は不可。",ja:"今週中にこの件の結論を出しましょう。"},
+  {s:"🗓 会議",q:"I'd like to ___ everyone up to speed on the project.",o:["bring","take","put","give"],c:0,exp:"bring 人 up to speed =「最新状況を共有する」。実務で極めて頻出。",ja:"プロジェクトの最新状況を皆さんに共有したいと思います。"},
+  {s:"🗓 会議",q:"We're running ___ of time, so let's move on.",o:["short","out","low","down"],c:1,exp:"run out of time =「時間切れになる」。run short of もありますが of が必要です。",ja:"時間が足りなくなってきたので、先に進みましょう。"},
+  // 交渉・調整
+  {s:"🤝 交渉",q:"Would you be able to ___ on the price a little?",o:["move","go","walk","turn"],c:0,exp:"move on the price =「価格で譲歩する」。婉曲的な値引き交渉の表現です。",ja:"価格を少しご調整いただけないでしょうか。"},
+  {s:"🤝 交渉",q:"That's slightly ___ our budget, I'm afraid.",o:["outside","out","over of","above of"],c:0,exp:"outside our budget =「予算の範囲外」。over budget（予算超過）も併せて覚えましょう。",ja:"恐れ入りますが、それは少々予算の範囲を超えています。"},
+  {s:"🤝 交渉",q:"Let me ___ this with my manager and get back to you.",o:["run past","run to","run for","run over"],c:0,exp:"run something past someone =「〜に確認・相談する」。即答を避ける便利な表現。",ja:"上長に確認のうえ、改めてご連絡いたします。"},
+  {s:"🤝 交渉",q:"We're prepared to ___ a 5% discount for a bulk order.",o:["offer","give up","make out","take"],c:0,exp:"offer a discount =「値引きを提示する」が標準的なコロケーションです。",ja:"大口注文であれば5%の値引きをご提示できます。"},
+  {s:"🤝 交渉",q:"Could we ___ a compromise somewhere in the middle?",o:["reach","do","take","hold"],c:0,exp:"reach a compromise =「折り合いをつける」。reach an agreement も同様に使えます。",ja:"間を取って折り合いをつけられませんか。"},
+  {s:"🤝 交渉",q:"I'm afraid that's our ___ offer.",o:["final","last","end","finish"],c:0,exp:"final offer =「最終提示」。last offer とは言いません。",ja:"恐れ入りますが、それが弊社の最終提示となります。"},
+  // 進捗・報告
+  {s:"📊 進捗報告",q:"The project is currently ___ schedule.",o:["behind","late of","after","slow in"],c:0,exp:"behind schedule =「予定より遅れて」。順調なら on schedule、前倒しなら ahead of schedule。",ja:"プロジェクトは現在、予定より遅れています。"},
+  {s:"📊 進捗報告",q:"We're ___ track to finish by the end of the month.",o:["on","in","at","by"],c:0,exp:"on track =「順調に進んでいる」。進捗報告の最重要表現です。",ja:"月末までに完了する見込みで、順調に進んでいます。"},
+  {s:"📊 進捗報告",q:"We've ___ into a small issue with the supplier.",o:["run","gone","come","fallen"],c:0,exp:"run into a problem/issue =「問題にぶつかる」。come across は「偶然見つける」で別の意味。",ja:"仕入先の件で少々問題が発生しています。"},
+  {s:"📊 進捗報告",q:"I'll keep you ___ on any developments.",o:["posted","posting","post","to post"],c:0,exp:"keep 人 posted =「進展があれば知らせる」。keep 人 updated も同義です。",ja:"進展があり次第、随時ご報告いたします。"},
+  {s:"📊 進捗報告",q:"The deadline has been ___ forward to the 10th.",o:["brought","taken","made","given"],c:0,exp:"bring forward =「前倒しにする」。反対は put back / push back。",ja:"締め切りが10日に前倒しになりました。"},
+  {s:"📊 進捗報告",q:"We need to ___ up the pace to meet the deadline.",o:["step","take","get","put"],c:0,exp:"step up the pace =「ペースを上げる」。step up は「強化する」の意味でも使います。",ja:"納期に間に合わせるためペースを上げる必要があります。"},
+  // クレーム・トラブル対応
+  {s:"🛠 クレーム対応",q:"I do apologise ___ the inconvenience this has caused.",o:["for","of","to","about"],c:0,exp:"apologise for the inconvenience =「ご不便をおかけし申し訳ありません」。謝罪の定型。",ja:"ご迷惑をおかけし、誠に申し訳ございません。"},
+  {s:"🛠 クレーム対応",q:"I'll look ___ it straight away and get back to you.",o:["into","at","after","for"],c:0,exp:"look into ~ =「〜を調査する」。look at は「見る」、look after は「世話をする」。",ja:"すぐに確認して、折り返しご連絡いたします。"},
+  {s:"🛠 クレーム対応",q:"Thank you for ___ this to our attention.",o:["bringing","taking","giving","putting"],c:0,exp:"bring ~ to someone's attention =「〜を知らせる」。クレームへの第一声として最適です。",ja:"ご指摘いただきありがとうございます。"},
+  {s:"🛠 クレーム対応",q:"We're doing everything we can to ___ the issue.",o:["resolve","solve up","fix out","answer"],c:0,exp:"resolve an issue =「問題を解決する」が最もフォーマルなコロケーションです。",ja:"問題の解決に向けて全力で対応しております。"},
+  {s:"🛠 クレーム対応",q:"Please ___ assured that this won't happen again.",o:["rest","stay","be rest","keep"],c:0,exp:"Please rest assured that ~ =「〜についてはご安心ください」。定型表現です。",ja:"二度とこのようなことがないよう、どうぞご安心ください。"},
+  {s:"🛠 クレーム対応",q:"I completely understand ___ you're frustrated.",o:["why","what","which","how much"],c:0,exp:"understand why you're ~ =「なぜ〜なのか理解できます」。共感を示す型です。",ja:"ご不満に思われるのは至極もっともです。"},
+  // 電話・オンライン会議
+  {s:"📞 電話",q:"I'm calling ___ behalf of Mr Tanaka.",o:["on","in","for","at"],c:0,exp:"on behalf of ~ =「〜を代表して／〜の代わりに」。ビジネス電話の必須表現。",ja:"田中に代わってお電話しております。"},
+  {s:"📞 電話",q:"Could you ___ me through to the sales department?",o:["put","take","give","get"],c:0,exp:"put 人 through to ~ =「〜に電話をつなぐ」。取次ぎの定番表現です。",ja:"営業部におつなぎいただけますか。"},
+  {s:"📞 電話",q:"Sorry, you're ___ up a bit. Could you repeat that?",o:["breaking","cutting","falling","going"],c:0,exp:"You're breaking up. =「音声が途切れています」。オンライン会議で必須のフレーズ。",ja:"すみません、音声が少し途切れています。もう一度お願いできますか。"},
+  {s:"📞 電話",q:"Can I ___ him a message?",o:["leave","put","give up","send off"],c:0,exp:"leave a message =「伝言を残す」。take a message は「伝言を受ける」側。",ja:"伝言をお願いできますか。"},
+  {s:"💻 オンライン会議",q:"Sorry, I was on ___. Could you say that again?",o:["mute","silent","quiet","off"],c:0,exp:"on mute =「ミュートになっている」。オンライン会議の必須語です。",ja:"すみません、ミュートになっていました。もう一度お願いします。"},
+  {s:"💻 オンライン会議",q:"Let me ___ my screen so you can see the figures.",o:["share","open","show up","send"],c:0,exp:"share my screen =「画面を共有する」。オンライン会議の基本表現。",ja:"数字が見えるように画面を共有します。"},
+  // 依頼・許可・提案
+  {s:"🙏 依頼",q:"Would you mind ___ me a hand with this report?",o:["giving","to give","give","gave"],c:0,exp:"Would you mind + 動名詞。give someone a hand =「手を貸す」。",ja:"このレポートを手伝っていただけませんか。"},
+  {s:"🙏 依頼",q:"Is there any ___ you could finish this by tonight?",o:["chance","way of","possible","time"],c:0,exp:"Is there any chance you could ~? =「〜していただくことは可能でしょうか」。",ja:"今夜までに仕上げていただくことは可能でしょうか。"},
+  {s:"🙏 依頼",q:"I was ___ if you could review my draft.",o:["wondering","wonder","wondered","to wonder"],c:0,exp:"I was wondering if you could ~ は英語で最も丁寧な依頼形の一つです。",ja:"ドラフトを見ていただけないかと思いまして。"},
+  {s:"💡 提案",q:"Why ___ we try a different approach?",o:["don't","not to","aren't","won't"],c:0,exp:"Why don't we ~? =「〜しませんか」。Why not + 動詞原形も可（Why not try...?）。",ja:"別のやり方を試してみませんか。"},
+  {s:"💡 提案",q:"It might be ___ considering an alternative supplier.",o:["worth","worthy","value","worthy of"],c:0,exp:"be worth + 動名詞 =「〜する価値がある」。worth の後は to 不定詞にしません。",ja:"別の仕入先を検討する価値はあるかもしれません。"},
+  {s:"💡 提案",q:"How ___ we meet halfway on this?",o:["about","if","would","come"],c:0,exp:"How about + 主語 + 動詞 も口語では使われますが、標準は How about ~ing。ここでは提案の慣用形。",ja:"この件、折半で折り合いませんか。"},
+  // 文法・時制の基礎（実務で崩れやすい部分）
+  {s:"📘 時制",q:"I ___ for this company for three years.",o:["have worked","work","worked","am working"],c:0,exp:"「3年間ずっと」の継続は現在完了。for + 期間とセットで判断します。",ja:"私はこの会社で3年間働いています。"},
+  {s:"📘 時制",q:"By the time you arrive, I ___ the report.",o:["will have finished","will finish","finish","am finishing"],c:0,exp:"「〜する頃には終わっている」は未来完了 will have + 過去分詞。",ja:"あなたが着く頃には、レポートを仕上げ終えているでしょう。"},
+  {s:"📘 時制",q:"We ___ the contract when the client called.",o:["were reviewing","reviewed","have reviewed","review"],c:0,exp:"過去のある時点で進行中だった動作は過去進行形。割り込む動作は過去形。",ja:"顧客から電話があったとき、私たちは契約書を確認していました。"},
+  {s:"📘 仮定法",q:"If I ___ you, I'd accept the offer.",o:["were","am","will be","would be"],c:0,exp:"仮定法過去では be動詞は were を使うのが正式。If I were you は助言の定型。",ja:"私があなたなら、その提案を受けますね。"},
+  {s:"📘 仮定法",q:"If we had left earlier, we ___ the flight.",o:["wouldn't have missed","didn't miss","won't miss","wouldn't miss"],c:0,exp:"過去の事実に反する仮定は仮定法過去完了：would have + 過去分詞。",ja:"もっと早く出ていれば、飛行機に乗り遅れなかったのに。"},
+  {s:"📘 助動詞",q:"You ___ have told me earlier — I could have helped.",o:["should","would","will","might"],c:0,exp:"should have + 過去分詞 =「〜すべきだったのに」。後悔・非難を表します。",ja:"もっと早く言ってくれればよかったのに。手伝えたのに。"},
+  {s:"📘 前置詞",q:"The report is due ___ Friday.",o:["on","in","at","until"],c:0,exp:"曜日には on。時刻は at、月・年は in。due until とは言いません。",ja:"レポートの提出期限は金曜日です。"},
+  {s:"📘 前置詞",q:"I'll be in the office ___ 9am to 6pm.",o:["from","since","between","during"],c:0,exp:"from A to B で範囲を表します。since は現在完了とともに「〜以来」。",ja:"9時から18時までオフィスにいます。"},
+  {s:"📘 前置詞",q:"We should finish it ___ the end of the week.",o:["by","until","till","in"],c:0,exp:"by =「〜までに（期限）」、until =「〜まで（継続）」。実務で最も間違えやすい区別。",ja:"今週末までに終わらせるべきです。"},
+  {s:"📘 語法",q:"The number of applicants ___ increased sharply.",o:["has","have","are","were"],c:0,exp:"the number of ~ は単数扱い。a number of ~（多数の）は複数扱いです。",ja:"応募者数が急増しました。"},
+  {s:"📘 語法",q:"Please let me know if you have ___ questions.",o:["any","some","much","a few of"],c:0,exp:"疑問・条件節では any を使うのが基本です。",ja:"ご質問があればお知らせください。"},
+  {s:"📘 語法",q:"This information ___ very useful.",o:["is","are","were","have been"],c:0,exp:"information は不可算名詞。an information / informations とは言えません。",ja:"この情報は非常に役立ちます。"},
+  {s:"📘 語法",q:"I'm used ___ early starts now.",o:["to","for","with","at"],c:0,exp:"be used to + 名詞/動名詞 =「〜に慣れている」。used to + 動詞原形（昔は〜した）と区別。",ja:"早朝出勤にはもう慣れました。"},
+  {s:"📘 語法",q:"Despite ___ hard, we missed the target.",o:["working","we worked","of working","to work"],c:0,exp:"despite は前置詞なので後ろは名詞か動名詞。although なら節（we worked hard）。",ja:"懸命に取り組んだにもかかわらず、目標には届きませんでした。"},
+  {s:"📘 語法",q:"The manager suggested ___ the launch date.",o:["postponing","to postpone","postpone","that postpone"],c:0,exp:"suggest は目的語に動名詞をとります。suggest to do は誤りです。",ja:"部長は発売日の延期を提案しました。"},
+  {s:"📘 語法",q:"We look forward to ___ with you again.",o:["working","work","have worked","be working"],c:0,exp:"look forward to の後ろは動名詞。契約書・メールの締めで頻出です。",ja:"またご一緒できることを楽しみにしております。"},
+  {s:"📘 語法",q:"There's no point ___ about it now.",o:["worrying","to worry","worry","in worry"],c:0,exp:"There's no point (in) + 動名詞 =「〜しても無駄だ」。",ja:"今それを心配しても仕方がありません。"},
+  {s:"📘 語法",q:"I'd rather ___ the meeting to tomorrow.",o:["move","to move","moving","moved"],c:0,exp:"would rather + 動詞原形。to は付けません。",ja:"できれば会議を明日に移したいのですが。"},
+  {s:"📘 語法",q:"She's responsible ___ managing the Sydney office.",o:["for","of","to","with"],c:0,exp:"be responsible for ~ =「〜を担当している」。responsible to は「〜に対して責任を負う（報告先）」。",ja:"彼女はシドニー支社の運営を担当しています。"},
+  {s:"📘 語法",q:"We need to comply ___ the new regulations.",o:["with","to","for","in"],c:0,exp:"comply with ~ =「〜を遵守する」。コンプライアンス関連の必須語法です。",ja:"新しい規制を遵守する必要があります。"},
+  {s:"📘 語法",q:"This is ___ to the terms of the agreement.",o:["subject","object","suffered","submitted"],c:0,exp:"be subject to ~ =「〜の対象となる／〜に従う」。契約書で頻出。",ja:"これは本契約の条件に従うものとします。"},
+  {s:"📘 語法",q:"The figures ___ out at $12,000.",o:["work","take","make","put"],c:0,exp:"work out at ~ =「計算すると〜になる」。金額・数値の締めくくりに使います。",ja:"合計すると12,000ドルになります。"},
+  {s:"📘 語法",q:"Let's ___ the costs down by 10%.",o:["bring","take","put","pull"],c:0,exp:"bring costs down =「コストを下げる」。cut costs も同義です。",ja:"コストを10%削減しましょう。"},
+  {s:"📘 語法",q:"I'll ___ care of the arrangements.",o:["take","make","do","have"],c:0,exp:"take care of ~ =「〜を引き受ける・対応する」。",ja:"手配はこちらで対応します。"},
+  {s:"📘 語法",q:"We're short-___ this week, so response times may be slower.",o:["staffed","staff","staffing","of staff"],c:0,exp:"short-staffed =「人手不足の」。実務で頻出の複合形容詞です。",ja:"今週は人手が足りず、返信が遅くなる可能性があります。"},
+  {s:"📘 語法",q:"Could you ___ me in on the email thread?",o:["copy","send","attach","put"],c:0,exp:"copy 人 in =「メールのCCに入れる」。CC me in も使われます。",ja:"そのメールのやりとりにCCで入れていただけますか。"},
+  {s:"📘 語法",q:"The issue ___ from a misunderstanding in the brief.",o:["stemmed","stood","stayed","struck"],c:0,exp:"stem from ~ =「〜に起因する」。原因を説明するフォーマルな表現。",ja:"その問題は指示書の誤解に起因していました。"},
+  {s:"📘 語法",q:"Let's ___ ahead with the original plan.",o:["go","take","run","move on"],c:0,exp:"go ahead with ~ =「〜を進める」。承認を伝えるときの定番。",ja:"当初の計画どおり進めましょう。"},
+  {s:"📘 語法",q:"I'll ___ you up on that offer.",o:["take","put","get","bring"],c:0,exp:"take someone up on an offer =「申し出を受け入れる」。",ja:"そのお申し出、ぜひお受けします。"},
+];
+
+// ===== BUSINESS / PRACTICAL CONVERSATION (実務英会話) =====
+const bizQ = [
+  // 初対面・名刺交換
+  {s:"💼 取引先との初対面",q:"You meet a client for the first time. You say: '___'",o:["Pleased to meet you. I'm Sara Tanaka from the marketing team.","Hello, I am Tanaka. Marketing.","Nice to meet. My name Tanaka.","Hello. Tanaka, marketing team, Japan."],c:0,exp:"名前＋所属を一文で。'Pleased to meet you.'は'Nice to meet you.'よりややフォーマルです。"},
+  {s:"💼 相手の名前を確認",q:"You didn't catch the client's name. You say: '___'",o:["Sorry, I didn't quite catch your name. Could you say it again?","What is your name again?","Your name please repeat.","Say name one more time."],c:0,exp:"'I didn't quite catch ~'は失礼にならない聞き返し方。ビジネスでは必須です。"},
+  {s:"💼 会社紹介",q:"A client asks what your company does. You say: '___'",o:["We specialise in helping small retailers move their sales online.","Our company is doing many things for shops.","We are a company for retail business.","We work with shops and internet."],c:0,exp:"'We specialise in ~ing'＋具体的な価値を一文で。エレベーターピッチの基本形です。"},
+  // 会議
+  {s:"🗓 会議の冒頭",q:"You're chairing a meeting. You open with: '___'",o:["Thanks for joining, everyone. We've got three items to get through today.","Meeting start now. Three things.","Hello everybody, we begin the meeting.","Let's start. I have three topics for you."],c:0,exp:"議長は「感謝→議題数→時間」の順に切り出すのが定型。'get through'＝「片付ける」。"},
+  {s:"🗓 発言を促す",q:"You want a quiet colleague's opinion. You say: '___'",o:["Kenji, I'd be interested to hear your take on this.","Kenji, say something.","Kenji, what is your opinion? Speak.","Kenji, you have not talked yet."],c:0,exp:"'I'd be interested to hear your take on this.'は相手を立てながら発言を促す表現です。"},
+  {s:"🗓 反対意見",q:"You disagree with a proposal in a meeting. You say: '___'",o:["I can see the logic, but I do have some reservations about the timeline.","I don't like this plan.","No, the timeline is impossible.","That is a bad idea for us."],c:0,exp:"'I have some reservations about ~'＝「〜には懸念があります」。角の立たない反対の型です。"},
+  {s:"🗓 保留する",q:"You need more information before deciding. You say: '___'",o:["I'd rather not commit until I've seen the figures.","I cannot decide now.","Wait, I need numbers first.","No decision today please."],c:0,exp:"'I'd rather not commit until ~'は即断を避ける大人の言い回しです。"},
+  {s:"🗓 議事の確認",q:"At the end of a meeting, you confirm actions: '___'",o:["So, to recap: I'll send the quote, and you'll confirm the dates by Friday.","OK so we finish. You do dates.","Let's remember: quote and dates.","Summary: quote from me, dates from you."],c:0,exp:"'To recap:'で分担と期限を確認するのは、認識ずれを防ぐプロの習慣です。"},
+  {s:"🗓 時間を守る",q:"The meeting is overrunning. You say: '___'",o:["We're coming up to time — shall we park this and pick it up next week?","Time is finished. Stop.","We must end now, sorry.","No more time for this topic."],c:0,exp:"'park this'＝「いったん保留にする」、'pick it up'＝「後で再開する」。会議英語の定番です。"},
+  // 依頼・調整
+  {s:"📩 急ぎの依頼",q:"You need something urgently but politely. You say: '___'",o:["I know it's short notice, but would it be at all possible to have this by 5pm?","I need this at 5pm today.","Please hurry, deadline is 5pm.","Give me this before 5pm please."],c:0,exp:"'I know it's short notice, but...'＋'would it be at all possible to ~?'は急ぎの依頼の最上級表現です。"},
+  {s:"📩 締め切り延長を頼む",q:"You can't meet the deadline. You tell your client: '___'",o:["I want to be upfront with you — we'll need two more days to do this properly. Would that work?","Sorry, we are late. Two days more.","We cannot finish. Please wait.","Deadline is difficult. Extension needed."],c:0,exp:"'I want to be upfront with you'＝「率直に申し上げますと」。悪い知らせは早く・正直に・代案付きで。"},
+  {s:"📩 断る",q:"A client requests something out of scope. You reply: '___'",o:["That's outside the current scope, but I'd be happy to quote for it separately.","We cannot do that. It is not in contract.","No, that is extra work.","This is not our job, sorry."],c:0,exp:"断るときは「NO＋代案」。'I'd be happy to quote for it separately.'で関係を保ちます。"},
+  {s:"📩 リマインド",q:"A client hasn't replied. Your follow-up says: '___'",o:["Just floating this back to the top of your inbox in case it got buried.","You did not reply my email.","Please answer my email now.","Reminder: I am waiting for you."],c:0,exp:"'in case it got buried'＝「埋もれていたら申し訳ないので」。相手を責めない催促の名文句です。"},
+  {s:"📩 見積もりを送る",q:"You attach a quote. You write: '___'",o:["I've attached our quote. It's valid for 30 days — do let me know if you'd like me to walk you through it.","Quote is attached. Read it.","Here is price. 30 days OK.","Attached quote. Please check and reply."],c:0,exp:"'walk you through it'＝「順を追って説明する」。押し付けずに次の接点を作る言い方です。"},
+  // 顧客対応
+  {s:"🛠 クレームの第一声",q:"An angry client calls about a late delivery. You say: '___'",o:["I'm really sorry — that shouldn't have happened. Let me find out exactly where it is and call you back within the hour.","Sorry. I will check.","It is not our fault, sorry.","Please calm down, I check now."],c:0,exp:"謝罪→事実確認の約束→期限の明示。この3点セットが実務のクレーム初動です。"},
+  {s:"🛠 事情を説明する",q:"You explain a delay without making excuses: '___'",o:["The delay was down to a supplier issue on our side. We've since changed our process so it won't recur.","The supplier is bad, not us.","It was not possible because of many problems.","Sorry, supplier made mistake."],c:0,exp:"'was down to ~'＝「〜が原因だった」。原因＋再発防止策をセットで述べるのがプロの説明です。"},
+  {s:"🛠 要望を断りつつ関係を保つ",q:"A client asks for a refund you can't give. You say: '___'",o:["I'm afraid a refund isn't something I can offer here, but what I can do is extend your subscription by a month.","No refund. It is the rule.","Sorry, refund is impossible for you.","We don't do refunds, but maybe something else."],c:0,exp:"'What I can do is ~'は、できないことの後に必ず置く「代替提示」の型です。"},
+  {s:"🛠 期待値を調整する",q:"A client expects delivery in two days but it takes a week. You say: '___'",o:["To set expectations properly, a realistic turnaround is about a week. I'd rather promise that and deliver well.","Two days is impossible for us.","One week, not two days. Sorry.","We need more time than you think."],c:0,exp:"'set expectations'＝「期待値を調整する」。実務で最も重要なコミュニケーション技術のひとつです。"},
+  {s:"🛠 感謝と締め",q:"You close a support call. You say: '___'",o:["Thanks for your patience with this. Is there anything else I can help you with today?","OK, finished. Bye.","Anything else? No? Bye.","Thank you. Call again if problem."],c:0,exp:"'Thanks for your patience'＋'Is there anything else...?'はカスタマーサポートの標準クロージングです。"},
+  // 交渉
+  {s:"🤝 値下げ要求への返し",q:"A client asks for a 20% discount. You say: '___'",o:["Twenty percent isn't something we can do, but if you can commit to a 12-month contract, I could look at ten.","20% is too much for us.","No, that discount is impossible.","We can give maybe 5% only."],c:0,exp:"値引き交渉は「条件付き譲歩」が鉄則。'if you can commit to X, I could look at Y'の型を覚えましょう。"},
+  {s:"🤝 条件を確認する",q:"Before agreeing, you check the terms: '___'",o:["Just so we're on the same page — that price includes installation and a year's support, is that right?","Price includes everything?","Installation and support, yes?","I want to confirm the price is all."],c:0,exp:"'Just so we're on the same page'は認識合わせの決まり文句。後々のトラブルを防ぎます。"},
+  {s:"🤝 時間を稼ぐ",q:"You're pressed for an immediate answer. You say: '___'",o:["I don't want to give you a rushed answer — can I come back to you tomorrow morning?","I need time. Tomorrow.","Please wait until tomorrow.","I cannot answer now, sorry."],c:0,exp:"'I don't want to give you a rushed answer'は、即答を避けつつ誠実さを示す表現です。"},
+  {s:"🤝 合意を形にする",q:"You've reached an agreement. You say: '___'",o:["Great — I'll put that in writing and send it over this afternoon for your sign-off.","OK, agreed. I write email.","Good. I send you the paper.","Deal. I will make document."],c:0,exp:"'put that in writing'＋'sign-off'（承認）。口頭合意は必ず文書化するのが実務の基本です。"},
+  // 上司・チーム
+  {s:"👥 上司への報告",q:"You report bad news to your manager: '___'",o:["I wanted to flag something early: we're likely to slip by a week, and here's what I'd suggest.","We have a problem with the schedule.","Sorry, the project is late.","I think we cannot finish on time."],c:0,exp:"'flag something early'＋'here's what I'd suggest'。悪い報告は早く、必ず解決案を添えて。"},
+  {s:"👥 助けを求める",q:"You're overloaded. You tell your manager: '___'",o:["I've got three deadlines colliding this week. Could we look at what to prioritise?","I have too much work.","I cannot do everything, help me.","Too many deadlines for me now."],c:0,exp:"'Could we look at what to prioritise?'は、丸投げせず判断を仰ぐ大人の相談の仕方です。"},
+  {s:"👥 フィードバックを受ける",q:"Your manager criticises your report. You respond: '___'",o:["That's fair — thanks for being direct. I'll rework the analysis section and send it back tomorrow.","OK, I am sorry for the mistake.","I understand. I will fix it.","Sorry, I did not know that."],c:0,exp:"'That's fair'で受け止め、具体的な行動と期限を返す。指摘への理想的な反応です。"},
+  {s:"👥 フィードバックを伝える",q:"You need to correct a junior colleague. You say: '___'",o:["The content's solid. One thing I'd change is the ordering — leading with the recommendation would land better.","Your report is not good enough.","You made mistakes in the report.","Change the order, it is wrong."],c:0,exp:"良い点→改善点→理由の順（feedback sandwich）。'would land better'＝「より伝わる」。"},
+  {s:"👥 感謝を伝える",q:"A colleague helped you a lot. You say: '___'",o:["I really appreciate you stepping in on that — it made a big difference.","Thank you very much for help.","Thanks, you helped me a lot.","I am grateful for your help today."],c:0,exp:"'stepping in'＝「助けに入ってくれた」。具体的な行動＋影響を述べると感謝が伝わります。"},
+  {s:"👥 役割分担",q:"You divide work in a team. You say: '___'",o:["Shall I take the data side and you handle the client comms?","I do data, you do client.","You take clients. I take data.","Let's divide: data me, clients you."],c:0,exp:"'Shall I take ~ and you handle ~?'は押し付けにならない分担提案の型です。"},
+  // 面接・キャリア
+  {s:"🎤 面接：自己紹介",q:"Interviewer: 'Walk me through your background.'\nYou: '___'",o:["Sure. I spent three years in retail operations, then moved into data analysis, which is where I've focused for the last two years.","I worked in shop and then data. Now I want new job.","My background is retail and data analysis for five years.","I have experience in retail operations and data analysis."],c:0,exp:"時系列で「何を→なぜ移った→今の軸」を語るのが英語面接の基本構成です。"},
+  {s:"🎤 面接：強み",q:"Interviewer: 'What's your greatest strength?'\nYou: '___'",o:["I'm good at turning messy data into decisions people can actually act on — for example, last year I...","I am a hard worker and very serious person.","My strength is communication skill.","I think I am good at many things."],c:0,exp:"強みは「抽象語」ではなく「具体行動＋事例」で。'for example'に続けるのが鉄則です。"},
+  {s:"🎤 面接：弱み",q:"Interviewer: 'What's your biggest weakness?'\nYou: '___'",o:["I used to take on too much myself. I've been working on delegating, and I now run weekly handover meetings.","I am perfectionist, that is my weakness.","I have no weakness really.","My English is not perfect."],c:0,exp:"弱み＋改善のための具体的行動をセットで。'I've been working on ~'が鍵です。"},
+  {s:"🎤 面接：志望動機",q:"Interviewer: 'Why us?'\nYou: '___'",o:["Your move into the Asia-Pacific market lines up exactly with where I want to build my experience.","Your company is famous and big.","I like your company very much.","Because I need a job in this field."],c:0,exp:"「相手の具体的な動き」×「自分の方向性」を接続するのが説得力ある志望動機です。"},
+  {s:"🎤 面接：逆質問",q:"Interviewer: 'Do you have any questions for us?'\nYou: '___'",o:["Yes — what would success look like in this role after the first six months?","No, I have no question.","How much is the salary?","When do you tell me the result?"],c:0,exp:"'What would success look like in this role?'は最も評価の高い逆質問のひとつです。"},
+  {s:"🎤 面接：給与の話",q:"Interviewer: 'What are your salary expectations?'\nYou: '___'",o:["Based on the market and my experience, I'm looking at somewhere in the range of $75,000 to $85,000. Is that in line with your budget?","I want as much as possible.","Whatever you can pay is OK.","I don't know, you decide."],c:0,exp:"レンジで提示し、'Is that in line with your budget?'と相手に返すのが交渉の基本形です。"},
+  {s:"🎤 面接：経験不足",q:"Interviewer: 'You haven't used this software before.'\nYou: '___'",o:["That's true — but I picked up two similar tools in my last role within a fortnight, and I'd expect the same here.","Sorry, I don't know that software.","I can learn it very fast, no problem.","But I have other good skills."],c:0,exp:"弱点は認めたうえで「学習の実績」を根拠に示す。'That's true — but...'の型が有効です。"},
+  // プレゼン
+  {s:"📊 プレゼン：導入",q:"You open a presentation. You say: '___'",o:["I'll keep this to ten minutes. By the end, you'll know exactly which of the three options I'd recommend and why.","Hello, today I talk about three options.","I will present three options for you now.","Good morning. My presentation is about options."],c:0,exp:"「所要時間＋聞き終えた後に得られること」を冒頭で示すと、聞き手の集中が続きます。"},
+  {s:"📊 プレゼン：数字を示す",q:"You point to a chart. You say: '___'",o:["What stands out here is the drop in Q3 — that's a 14% fall on the previous quarter.","Look at this graph, Q3 is down.","This chart shows a 14% decrease.","In Q3 the number went down 14 percent."],c:0,exp:"'What stands out here is ~'で注目点を明示してから数字を出すと、伝わり方が変わります。"},
+  {s:"📊 プレゼン：質問対応",q:"Someone asks a question you can't answer. You say: '___'",o:["I don't have that figure to hand, but I'll find out and come back to you today.","Sorry, I don't know that.","I will check it later maybe.","That is a difficult question for me."],c:0,exp:"'I don't have that to hand, but I'll come back to you by ~'。分からない時こそ信頼を作れます。"},
+  {s:"📊 プレゼン：締め",q:"You close your presentation. You say: '___'",o:["So, my recommendation is option B. If we can agree today, we can start on Monday.","That is all. Thank you for listening.","In conclusion, option B is my choice. Thank you.","Thank you very much. Any questions?"],c:0,exp:"締めは「推奨＋次のアクション」。'If we can agree today, we can ~'で意思決定を促します。"},
+  // 職場の人間関係・雑談
+  {s:"☕ 職場の雑談",q:"You want to build rapport with a new colleague. You say: '___'",o:["How are you finding it here so far?","Do you like this company?","How is your new job going for you?","Are you happy in this office?"],c:0,exp:"'How are you finding it?'＝「どう？慣れた？」。オーストラリアの職場で最頻出の一言です。"},
+  {s:"☕ 職場の雑談",q:"It's Monday morning. A natural opener is: '___'",o:["How was your weekend? Get up to much?","Did you have a good weekend?","What did you do on weekend?","Weekend was good for you?"],c:0,exp:"'Get up to much?'＝「何かした？」。オージー職場の月曜の定番フレーズです。"},
+  {s:"☕ 誘いを断る（職場）",q:"You can't join after-work drinks. You say: '___'",o:["I'll have to give it a miss this time, but count me in for the next one.","No, I cannot come today.","Sorry, I am busy tonight.","Maybe next time I join."],c:0,exp:"'give it a miss'（今回はパス）＋'count me in next time'（次は行く）で関係を保ちます。"},
+  {s:"☕ ミスを認める",q:"You made an error in a report. You say: '___'",o:["That one's on me — I've corrected it and added a check to stop it happening again.","Sorry, it was my mistake.","I made an error in the report.","My fault, I will be careful."],c:0,exp:"'That one's on me'＝「私の責任です」。認める＋是正＋再発防止で信頼が上がります。"},
+  {s:"☕ 手伝いを申し出る",q:"A colleague looks swamped. You say: '___'",o:["You look flat out — is there anything I can take off your plate?","Do you need help with something?","You are very busy. I can help.","Can I do something for you?"],c:0,exp:"'flat out'＝「大忙し」（豪語）、'take off your plate'＝「引き受ける」。自然な申し出です。"},
+  // メール実践
+  {s:"📧 初回コンタクト",q:"You email a potential client for the first time. The best opening is: '___'",o:["I'm getting in touch because I noticed you've just opened a second store in Brisbane — congratulations.","Hello, I want to sell you our service.","Dear Sir, I am writing to introduce our company.","Hi, do you need our product?"],c:0,exp:"相手の具体的な出来事に触れる冒頭は、テンプレ営業メールと差がつきます。"},
+  {s:"📧 件名の付け方",q:"The most effective subject line is: '___'",o:["Quote for Brisbane fit-out — response needed by Fri 14th","Question","Hello from Sara","Important information about your order"],c:0,exp:"件名は「何の件か＋求める行動＋期限」。開封率と返信速度が変わります。"},
+  {s:"📧 添付忘れの指摘",q:"A client forgot the attachment. You reply: '___'",o:["I think the attachment may not have come through — would you mind resending?","You forgot the attachment.","There is no attachment in your email.","Attachment is missing, please send."],c:0,exp:"'may not have come through'と受け身気味に書くと、相手のミスを責めずに済みます。"},
+  {s:"📧 転送・共有",q:"You forward an email to a colleague. You write: '___'",o:["Forwarding this on for your visibility — no action needed from you at this stage.","See below email.","This is for you to read.","FYI, please read this email."],c:0,exp:"'for your visibility'＋'no action needed'で、相手の負担を明示的にゼロにできます。"},
+  {s:"📧 メールの締め",q:"The most appropriate closing for a formal client email is: '___'",o:["Kind regards,","Bye for now,","Yours,","Thanks a lot!!"],c:0,exp:"'Kind regards,'は豪・英ビジネスの標準。'Best regards,'も可。感嘆符の多用は避けます。"},
+  // 数字・データ
+  {s:"📈 数字を説明する",q:"Sales went from 100 to 130. You say: '___'",o:["Sales are up 30% on last quarter.","Sales became 130 from 100.","Sales increased 30 percent than before.","The sales number is 30% more."],c:0,exp:"'up X% on ~'＝「〜比でX%増」。'compared with'よりも実務では簡潔なこの形が多用されます。"},
+  {s:"📈 概算を伝える",q:"The cost is about $9,800. You say: '___'",o:["It's in the ballpark of ten thousand dollars.","It is almost ten thousand dollars.","The price is around 9800 dollars.","Cost is about ten thousand."],c:0,exp:"'in the ballpark of ~'＝「おおよそ〜くらい」。概算の定番イディオムです。"},
+  {s:"📈 傾向を述べる",q:"Numbers rose slowly all year. You say: '___'",o:["There's been a steady upward trend throughout the year.","The numbers went up slowly this year.","Every month the number is bigger.","It increased slowly during the year."],c:0,exp:"'a steady upward trend'は報告書・プレゼンで使える定型。逆は'a downward trend'。"},
+  {s:"📈 予測を述べる",q:"You forecast next quarter cautiously. You say: '___'",o:["We're expecting growth of around 5%, though that assumes the supply issues are resolved.","Maybe it will grow 5% next quarter.","I think 5% growth is possible.","Growth will be 5% if nothing bad happens."],
+   c:0,exp:"'though that assumes ~'で前提条件を添えると、予測の信頼性が上がります。"},
+  // 契約・法務
+  {s:"📜 契約確認",q:"You want to check the termination terms. You say: '___'",o:["Could you talk me through the termination clause? I want to be clear on the notice period.","Tell me about how to stop contract.","What happens if we cancel?","Explain the termination part please."],c:0,exp:"'talk me through ~'＝「順を追って説明してもらう」。'notice period'＝解約予告期間。"},
+  {s:"📜 修正を求める",q:"You want a contract change. You say: '___'",o:["We'd need to amend clause 7 before we can sign — the liability cap is too broad as it stands.","Change number 7 please.","Clause 7 is not good for us.","We cannot sign with this clause 7."],c:0,exp:"'as it stands'＝「現状のままでは」。修正箇所と理由を具体的に示すのが実務です。"},
+  {s:"📜 支払い条件",q:"You clarify payment terms. You say: '___'",o:["Our standard terms are 30 days from invoice date. Does that work for your finance team?","We want money in 30 days.","Payment is 30 days, OK?","You must pay within 30 days."],c:0,exp:"'Does that work for your finance team?'と相手の社内事情に配慮すると合意が早まります。"},
+  {s:"📜 支払い催促",q:"An invoice is overdue. You write: '___'",o:["Our records show invoice 1043 is now 14 days overdue. Could you let me know when we can expect payment?","You did not pay invoice 1043.","Please pay now, you are late.","Invoice 1043 is late. Pay immediately."],c:0,exp:"'Our records show ~'と事実ベースで書き、相手に期日を答えさせるのが催促の型です。"},
+  // 異文化・立ち回り
+  {s:"🌏 曖昧さを避ける",q:"Your client says 'I'll think about it.' You respond: '___'",o:["Of course. Would it help if I checked back with you at the end of next week?","OK, please tell me later.","I understand. I wait for you.","Take your time, no problem."],c:0,exp:"曖昧な返答には「次の接点」を提案します。放置すると案件は消えます。"},
+  {s:"🌏 はっきり伝える",q:"You must say no clearly but politely. You say: '___'",o:["I'm going to have to say no to that one, I'm afraid — here's why.","Maybe it is difficult for us.","I think it is not possible probably.","It's a bit hard for us to do."],c:0,exp:"日本式の「難しいです」は英語圏では伝わりません。'I'm going to have to say no'と明示します。"},
+  {s:"🌏 謙遜しすぎない",q:"A client praises your work. You say: '___'",o:["Thanks, that's good to hear — the team put a lot into it.","No, no, it was nothing special.","Thank you, but I am not so good.","It was easy work, no problem."],c:0,exp:"英語圏では過度な謙遜は不誠実に映ります。感謝＋チームへの言及が最適解です。"},
+  {s:"🌏 沈黙を埋める",q:"You need a moment in a negotiation. You say: '___'",o:["Let me just take a moment with that.","Wait please, I think.","Silence, I am thinking now.","Give me one minute please."],c:0,exp:"'Let me just take a moment with that.'は考える時間を堂々と取る大人の表現です。"},
+  {s:"🌏 相手を巻き込む",q:"You want the client to commit to a next step. You say: '___'",o:["What would you need to see from us to be able to move forward?","Please decide soon.","Do you want to buy it or not?","When will you give me an answer?"],c:0,exp:"'What would you need to see to move forward?'は、相手の意思決定条件を引き出す名質問です。"},
 ];
 
 // ===== APP STATE =====
-const GOAL_VOCAB = 500;
-const GOAL_CONVO = 500;
+// 各問題にモード種別のタグを付けておく（表示・採点の分岐に使う）
+vocabQ.forEach(q => q.t = 'vocab');
+convoQ.forEach(q => q.t = 'convo');
+fillQ.forEach(q => q.t = 'fill');
+bizQ.forEach(q => q.t = 'biz');
+
+const POOLS = { vocab: vocabQ, convo: convoQ, fill: fillQ, biz: bizQ };
+const MODE_ICONS = { vocab:'📖', convo:'💬', fill:'✏️', biz:'💼', review:'🔄' };
+const MODE_NAMES = { vocab:'単語テスト', convo:'日常会話', fill:'穴埋め問題', biz:'実務英会話', review:'復習モード' };
+const LEVEL_LABELS = { lv2:'2級', lv25:'準1級', lv1:'1級', lvbiz:'実務' };
+const GOALS = { vocab: vocabQ.length, convo: convoQ.length, fill: fillQ.length, biz: bizQ.length };
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const GOAL_TOTAL = GOALS.vocab + GOALS.convo + GOALS.fill + GOALS.biz;
 
 let state = {
   mode: null,
@@ -508,21 +831,59 @@ let state = {
   currentIdx: 0,
   score: 0,
   wrongAnswers: [],
+  answers: [],
   isReview: false,
   sessionSize: 20,
 };
 
+// 問題を一意に識別するキー（重複した復習問題を防ぐ）
+function qKey(q) { return (q.t || '') + '|' + (q.w || '') + '|' + (q.s || '') + '|' + (q.q || ''); }
+
+const EMPTY_DATA = { v:2, done:{vocab:0,convo:0,fill:0,biz:0}, scores:[], wrong:[] };
+
 function loadData() {
-  return JSON.parse(localStorage.getItem('pomupom') || '{"vocabDone":0,"convoDone":0,"scores":[],"wrongVocab":[],"wrongConvo":[]}');
+  let d;
+  try { d = JSON.parse(localStorage.getItem('pomupom') || 'null'); } catch (e) { d = null; }
+  if (!d) return JSON.parse(JSON.stringify(EMPTY_DATA));
+  if (d.v !== 2) {
+    // 旧バージョン（vocabDone / wrongVocab 形式）からの移行
+    d = {
+      v: 2,
+      done: { vocab: d.vocabDone || 0, convo: d.convoDone || 0, fill: 0, biz: 0 },
+      scores: d.scores || [],
+      wrong: [...(d.wrongVocab || []), ...(d.wrongConvo || [])],
+    };
+  }
+  d.done = Object.assign({vocab:0,convo:0,fill:0,biz:0}, d.done || {});
+  d.scores = d.scores || [];
+  d.wrong = dedupe(d.wrong || []);
+  return d;
 }
 function saveData(d) { localStorage.setItem('pomupom', JSON.stringify(d)); }
 
+function dedupe(list) {
+  const seen = new Set();
+  return list.filter(q => {
+    if (!q || !q.o) return false;
+    const k = qKey(q);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
 function updateHomeStats() {
   const d = loadData();
-  document.getElementById('stat-vocab').textContent = d.vocabDone;
-  document.getElementById('stat-convo').textContent = d.convoDone;
-  const pct = Math.round((d.vocabDone + d.convoDone) / (GOAL_VOCAB + GOAL_CONVO) * 100);
+  ['vocab','convo','fill','biz'].forEach(m => {
+    document.getElementById('stat-' + m).textContent = d.done[m];
+    document.getElementById('cnt-' + m).textContent = `${d.done[m]} / ${GOALS[m]}問`;
+  });
+  const doneTotal = d.done.vocab + d.done.convo + d.done.fill + d.done.biz;
+  const pct = Math.round(doneTotal / GOAL_TOTAL * 100);
+  document.getElementById('stat-goal').textContent = GOAL_TOTAL;
   document.getElementById('stat-total').textContent = pct + '%';
+  document.getElementById('total-bar-fill').style.width = pct + '%';
+  document.getElementById('cnt-review').textContent = d.wrong.length ? `${d.wrong.length}問たまってる` : '間違えた問題';
 }
 
 function showScreen(id) {
@@ -542,23 +903,37 @@ function shuffle(arr) {
   return a;
 }
 
+// 選択肢の並びをシャッフルし、正解のインデックスを付け直す
+// （これがないと「正解はいつもA」のように位置で当てられてしまう）
+function shuffleOptions(q) {
+  const pairs = q.o.map((text, i) => ({ text, isAnswer: i === q.c }));
+  const mixed = shuffle(pairs);
+  return Object.assign({}, q, {
+    o: mixed.map(p => p.text),
+    c: mixed.findIndex(p => p.isAnswer),
+  });
+}
+
+function buildSession(pool) {
+  return shuffle(pool).slice(0, state.sessionSize).map(shuffleOptions);
+}
+
 function startMode(mode) {
   state.mode = mode;
   state.isReview = false;
   state.wrongAnswers = [];
   state.score = 0;
   state.currentIdx = 0;
-  const pool = mode === 'vocab' ? vocabQ : convoQ;
-  state.questions = shuffle(pool).slice(0, state.sessionSize);
-  document.getElementById('quiz-mode-title').textContent = mode === 'vocab' ? '📖 単語テスト' : '💬 会話練習';
+  state.answers = [];
+  state.questions = buildSession(POOLS[mode]);
+  document.getElementById('quiz-mode-title').textContent = MODE_ICONS[mode] + ' ' + MODE_NAMES[mode];
   showScreen('quiz');
   renderQuestion();
 }
 
 function startReview() {
   const d = loadData();
-  const wrongs = [...(d.wrongVocab || []), ...(d.wrongConvo || [])];
-  if (wrongs.length === 0) {
+  if (d.wrong.length === 0) {
     alert('🎉 復習する問題がありません！素晴らしい！');
     return;
   }
@@ -567,7 +942,8 @@ function startReview() {
   state.wrongAnswers = [];
   state.score = 0;
   state.currentIdx = 0;
-  state.questions = shuffle(wrongs).slice(0, Math.min(20, wrongs.length));
+  state.answers = [];
+  state.questions = buildSession(d.wrong);
   document.getElementById('quiz-mode-title').textContent = '🔄 復習モード';
   showScreen('quiz');
   renderQuestion();
@@ -580,26 +956,27 @@ function renderQuestion() {
   document.getElementById('progress-fill').style.width = pct + '%';
   document.getElementById('progress-text').textContent = `${state.currentIdx + 1} / ${total} 問`;
 
-  const isVocab = q.w !== undefined;
-  document.getElementById('question-badge').textContent = isVocab ? '📖 単語' : '💬 会話';
+  const type = q.t || (q.w !== undefined ? 'vocab' : 'convo');
+  const badge = document.getElementById('question-badge');
+  const word = document.getElementById('question-word');
+  const reading = document.getElementById('question-reading');
+  const sit = document.getElementById('question-situation');
+  const txt = document.getElementById('question-text');
 
-  if (isVocab) {
-    document.getElementById('question-word').textContent = q.w;
-    document.getElementById('question-reading').textContent = '';
-    document.getElementById('question-situation').style.display = 'none';
-    document.getElementById('question-text').style.display = 'none';
-    // Add level badge
-    const badge = document.getElementById('question-badge');
-    badge.innerHTML = `📖 単語 <span class="level-badge ${q.lv}">${q.lv === 'lv2' ? '2級' : q.lv === 'lv25' ? '準1級' : '1級'}</span>`;
+  if (type === 'vocab') {
+    badge.innerHTML = `📖 単語 <span class="level-badge ${q.lv}">${LEVEL_LABELS[q.lv] || ''}</span>`;
+    word.textContent = q.w;
+    reading.textContent = '意味として正しいものを選ぼう';
+    sit.style.display = 'none';
+    txt.style.display = 'none';
   } else {
-    document.getElementById('question-word').textContent = '';
-    document.getElementById('question-reading').textContent = '';
-    const sit = document.getElementById('question-situation');
+    badge.textContent = MODE_ICONS[type] + ' ' + MODE_NAMES[type];
+    word.textContent = '';
+    reading.textContent = '';
     sit.style.display = 'block';
     sit.textContent = q.s;
-    const txt = document.getElementById('question-text');
     txt.style.display = 'block';
-    txt.innerHTML = q.q.replace(/\n/g, '<br>').replace(/___/g, '<span class="question-blank">___</span>');
+    txt.innerHTML = formatQuestionText(q.q);
   }
 
   const opts = document.getElementById('options');
@@ -608,15 +985,68 @@ function renderQuestion() {
   q.o.forEach((opt, i) => {
     const btn = document.createElement('button');
     btn.className = 'option-btn';
-    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span>${opt}`;
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escapeHtml(opt)}</span>`;
     btn.onclick = () => selectAnswer(i);
     opts.appendChild(btn);
   });
 
   document.getElementById('feedback-box').classList.remove('show');
+
+  // 既に回答済みの問題に戻ってきた場合は、その結果を再表示する
+  const answered = state.answers[state.currentIdx];
+  if (answered !== undefined && answered !== null) showFeedback(answered);
+
+  updateNavButtons();
+}
+
+// 「Local: 'Scorcher today, isn't it?'」のような会話文を読みやすく整形する
+function formatQuestionText(text) {
+  return escapeHtml(text)
+    .split('\n')
+    .map(line => line.replace(/^([A-Za-z][A-Za-z .]{0,20}):\s*/, '<span class="speaker">$1</span>'))
+    .map(line => `<span class="line">${line}</span>`)
+    .join('')
+    .replace(/___/g, '<span class="question-blank">＿＿＿</span>');
+}
+
+function updateNavButtons() {
+  const answered = state.answers[state.currentIdx];
+  const isAnswered = answered !== undefined && answered !== null;
+  document.getElementById('prev-btn').disabled = state.currentIdx === 0;
+  const skip = document.getElementById('skip-btn');
+  // 回答済みならフィードバック内の「次へ」を使うので、スキップは隠す
+  skip.style.display = isAnswered ? 'none' : 'flex';
+  skip.textContent = state.currentIdx + 1 >= state.questions.length ? '結果へ →' : 'スキップ →';
+}
+
+function prevQuestion() {
+  if (state.currentIdx === 0) return;
+  state.currentIdx--;
+  renderQuestion();
+}
+
+function confirmQuitQuiz() {
+  const answeredCount = state.answers.filter(a => a !== undefined && a !== null).length;
+  if (answeredCount > 0 && !confirm('テストを中断してホームに戻りますか？\n（ここまでの成績は記録されません）')) return;
+  goHome();
 }
 
 function selectAnswer(idx) {
+  // 同じ問題への二重回答・戻ってきたときの再採点を防ぐ
+  if (state.answers[state.currentIdx] !== undefined && state.answers[state.currentIdx] !== null) return;
+  const q = state.questions[state.currentIdx];
+  state.answers[state.currentIdx] = idx;
+  if (idx === q.c) {
+    state.score++;
+  } else {
+    state.wrongAnswers.push(q);
+  }
+  showFeedback(idx);
+  updateNavButtons();
+}
+
+// 回答結果（正誤の色分け・解説）を描画する。採点はしない
+function showFeedback(idx) {
   const q = state.questions[state.currentIdx];
   const btns = document.querySelectorAll('.option-btn');
   btns.forEach(b => { b.classList.add('disabled'); b.onclick = null; });
@@ -631,21 +1061,27 @@ function selectAnswer(idx) {
   const fexp = document.getElementById('feedback-exp');
 
   if (idx === correct) {
-    state.score++;
     fr.textContent = '⭕ 正解！すごい！';
     fr.className = 'feedback-result ok';
   } else {
-    state.wrongAnswers.push(q);
     fr.textContent = `❌ 不正解。正解は「${q.o[correct]}」`;
     fr.className = 'feedback-result ng';
   }
 
-  if (q.w) {
-    fe.innerHTML = `<strong>例文：</strong> ${q.e}`;
+  const type = q.t || (q.w !== undefined ? 'vocab' : 'convo');
+  if (type === 'vocab') {
+    fe.innerHTML = `<strong>意味：</strong>${escapeHtml(q.m)}<br><strong>例文：</strong>${escapeHtml(q.e)}`;
+    fexp.textContent = '';
+  } else if (type === 'fill') {
+    // 空欄に正解を入れた完成文を見せる
+    const filled = escapeHtml(q.q).replace(/___/g, `<span class="question-blank">${escapeHtml(q.o[correct])}</span>`);
+    fe.innerHTML = `<strong>正解文：</strong>${filled}` +
+      (q.ja ? `<div class="question-ja">🇯🇵 ${escapeHtml(q.ja)}</div>` : '');
+    fexp.textContent = q.exp || '';
   } else {
-    fe.innerHTML = `<strong>解説：</strong>`;
+    fe.innerHTML = `<strong>正解：</strong>${escapeHtml(q.o[correct])}`;
+    fexp.textContent = q.exp || '';
   }
-  fexp.textContent = q.exp || (q.e || '');
 
   const nb = document.getElementById('next-btn');
   nb.textContent = state.currentIdx + 1 >= state.questions.length ? '結果を見る 🎉' : '次の問題へ →';
@@ -686,23 +1122,16 @@ function showResult() {
   d.scores.unshift({ mode: state.mode, score, total, pct, date: dateStr });
   if (d.scores.length > 30) d.scores.pop();
 
-  // Update done counts
-  if (state.mode === 'vocab') d.vocabDone = Math.min(GOAL_VOCAB, (d.vocabDone || 0) + score);
-  if (state.mode === 'convo') d.convoDone = Math.min(GOAL_CONVO, (d.convoDone || 0) + score);
+  // 正解数をモード別に加算（復習モードは元の出題種別に振り分ける／スキップは加算しない）
+  const solved = state.questions.filter((q, i) => state.answers[i] === q.c);
+  solved.forEach(q => {
+    const m = q.t || 'vocab';
+    if (GOALS[m] !== undefined) d.done[m] = Math.min(GOALS[m], (d.done[m] || 0) + 1);
+  });
 
-  // Save wrong answers
-  if (state.wrongAnswers.length > 0) {
-    const key = (state.mode === 'vocab' || state.isReview) ? 'wrongVocab' : 'wrongConvo';
-    // Use convo wrongs for convo mode
-    if (state.mode === 'convo') {
-      d.wrongConvo = [...(d.wrongConvo || []), ...state.wrongAnswers].slice(-50);
-    } else {
-      d.wrongVocab = [...(d.wrongVocab || []), ...state.wrongAnswers].slice(-50);
-    }
-  } else {
-    if (state.mode === 'vocab') d.wrongVocab = (d.wrongVocab || []).filter(q => !state.questions.some(sq => sq.w === q.w));
-    if (state.mode === 'convo') d.wrongConvo = (d.wrongConvo || []).filter(q => !state.questions.some(sq => sq.s === q.s));
-  }
+  // 復習リストの更新：正解した問題は外し、間違えた問題を重複なく追加する
+  const solvedKeys = new Set(solved.map(qKey));
+  d.wrong = dedupe([...d.wrong.filter(q => !solvedKeys.has(qKey(q))), ...state.wrongAnswers]).slice(-100);
   saveData(d);
 
   // Show wrong list
@@ -714,10 +1143,10 @@ function showResult() {
     state.wrongAnswers.forEach(q => {
       const div = document.createElement('div');
       div.className = 'wrong-item';
-      if (q.w) {
-        div.innerHTML = `<div class="wrong-word">${q.w}</div><div class="wrong-correct">✓ ${q.m}</div><div class="wrong-example">${q.e}</div>`;
+      if ((q.t || 'vocab') === 'vocab') {
+        div.innerHTML = `<div class="wrong-word">${escapeHtml(q.w)}</div><div class="wrong-correct">✓ ${escapeHtml(q.m)}</div><div class="wrong-example">${escapeHtml(q.e)}</div>`;
       } else {
-        div.innerHTML = `<div class="wrong-word" style="font-size:13px">${q.s}</div><div class="wrong-correct">✓ ${q.o[q.c]}</div><div class="wrong-example">${q.exp||''}</div>`;
+        div.innerHTML = `<div class="wrong-word" style="font-size:13px">${escapeHtml(q.s)}</div><div class="wrong-correct">✓ ${escapeHtml(q.o[q.c])}</div><div class="wrong-example">${escapeHtml(q.ja || q.exp || '')}</div>`;
       }
       wrongList.appendChild(div);
     });
@@ -734,19 +1163,7 @@ function retryQuiz() {
   else { startMode(state.mode); }
 }
 
-function reviewWrong() {
-  const d = loadData();
-  const pool = [...(d.wrongVocab || []), ...(d.wrongConvo || [])];
-  state.mode = 'review';
-  state.isReview = true;
-  state.wrongAnswers = [];
-  state.score = 0;
-  state.currentIdx = 0;
-  state.questions = shuffle(pool).slice(0, Math.min(20, pool.length));
-  document.getElementById('quiz-mode-title').textContent = '🔄 復習モード';
-  showScreen('quiz');
-  renderQuestion();
-}
+function reviewWrong() { startReview(); }
 
 function showScores() {
   const d = loadData();
@@ -758,12 +1175,10 @@ function showScores() {
     d.scores.forEach(s => {
       const div = document.createElement('div');
       div.className = 'score-entry';
-      const icons = { vocab: '📖', convo: '💬', review: '🔄' };
-      const names = { vocab: '単語テスト', convo: '会話練習', review: '復習モード' };
       div.innerHTML = `
-        <div class="score-type" style="background:var(--yellow-light)">${icons[s.mode]||'📖'}</div>
+        <div class="score-type" style="background:var(--yellow-light)">${MODE_ICONS[s.mode]||'📖'}</div>
         <div class="score-info">
-          <div class="score-name">${names[s.mode]||s.mode}</div>
+          <div class="score-name">${MODE_NAMES[s.mode]||s.mode}</div>
           <div class="score-date">${s.date} · ${s.score}/${s.total}問</div>
         </div>
         <div class="score-pct">${s.pct}%</div>`;
@@ -773,7 +1188,29 @@ function showScores() {
   showScreen('scores');
 }
 
+// ===== 出国カウントダウン（2026年10月24日 出発） =====
+const DEPARTURE = new Date(2026, 9, 24); // 月は0始まりなので9＝10月
+
+function updateCountdown() {
+  const el = document.getElementById('home-countdown');
+  if (!el) return;
+  const today = new Date();
+  const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const days = Math.round((DEPARTURE - t0) / 86400000);
+
+  if (days > 1) {
+    el.innerHTML = `✈️ オーストラリア出国まで <strong style="font-size:17px;color:var(--orange)">あと${days}日</strong><br>2026年10月24日 出発 — 一緒に頑張ろう🌟`;
+  } else if (days === 1) {
+    el.innerHTML = `✈️ 出国は<strong style="color:var(--orange)">明日</strong>！ 荷造りは大丈夫？🧳`;
+  } else if (days === 0) {
+    el.innerHTML = `🛫 <strong style="color:var(--orange)">今日は出国日！</strong> いってらっしゃい！🌏`;
+  } else {
+    el.innerHTML = `🇦🇺 オーストラリア生活 <strong style="color:var(--orange)">${Math.abs(days)}日目</strong>！ 毎日英語漬け🌟`;
+  }
+}
+
 // Init
+updateCountdown();
 updateHomeStats();
 </script>
 </body>
